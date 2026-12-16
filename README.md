@@ -1,8 +1,8 @@
 # rossmckenzie.dev
 
-Use Hugo **Extended 0.129.0** as pinned in .github/workflows/deploy.yml. Initialise the theme with `git submodule update --init --recursive`. Run `hugo server` for local preview.
+Use Hugo **Extended 0.129.0** as pinned in .github/workflows/deploy.yml. Run `hugo server` for local preview.
 
-Build with `hugo --minify --environment production --destination "$(mktemp -d)"`. The tracked public directory includes historical theme examples. Only a fresh build represents the site. Leave generated files out of commits.
+Build with `hugo --minify --environment production --destination "$(mktemp -d)"`. Generated output and caches are ignored by Git.
 
 Edit the introduction in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured projects and the latest three notes by date.
 
@@ -24,7 +24,7 @@ Run `python3 scripts/check.py` from the repository root to verify the Hugo versi
 
 ## Layouts
 
-The theme supplies a posts-specific base template. Keep both local base overrides so every route uses the shared page-start and page-end partials. Fieldnotes colours, spacing and type are defined in assets/css/main.scss. Use paper and ink for surfaces and text, muted for metadata, link for actions, mark for accents and focus, and rule for separators. Check both palettes at 320px and desktop widths.
+The shared page structure lives in layouts/_default/baseof.html. Fieldnotes colours, spacing and type are defined in assets/css/main.scss. Use paper and ink for surfaces and text, muted for metadata, link for actions, mark for accents and focus, and rule for separators. Check both palettes at 320px and desktop widths.
 
 ## Personal pages
 

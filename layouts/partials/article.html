@@ -29,7 +29,7 @@
         {{ with first 3 ($notes.Related .) }}
             <section class="related">
                 <h2 class="section-label">Related notes</h2>
-                <ul class="note-list">{{ range . }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}</ul>
+                <ul class="note-list">{{ range . }}{{ partial "note-row.html" . }}{{ end }}</ul>
             </section>
         {{ end }}
         <nav class="links adjacent" aria-label="Adjacent notes">

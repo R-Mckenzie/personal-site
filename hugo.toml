@@ -2,7 +2,6 @@ enableRobotsTXT = true
 baseURL = 'https://rossmckenzie.dev/'
 languageCode = 'en-gb'
 title = 'Ross Mckenzie'
-theme = 'nostyleplease'
 
 [related]
 includeNewer = true

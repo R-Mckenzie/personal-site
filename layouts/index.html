@@ -5,7 +5,7 @@
         <h1 id="intro-title">{{ site.Title }}<span class="signature-dot">.</span></h1>
         <div class="intro-prose">{{ .Content }}</div>
     </div>
-    {{ partial "fieldnotes-contours.html" . }}
+    {{ partial "contours.html" . }}
 </section>
 {{ with site.GetPage "/projects" }}
     {{ $selected := first 3 (where .RegularPages.ByDate.Reverse "Params.featured" true) }}
@@ -25,7 +25,7 @@
     <section class="engineering-notes" aria-labelledby="notes-title">
         <h2 id="notes-title" class="section-label">Field Notes</h2>
         <ul class="note-list">
-            {{ range first 3 $posts }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
+            {{ range first 3 $posts }}{{ partial "note-row.html" . }}{{ end }}
         </ul>
         <a class="archive-link" href="{{ .RelPermalink }}">All notes <span aria-hidden="true">→</span></a>
     </section>
