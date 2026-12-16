@@ -1,12 +1,11 @@
 <header class="site-header">
     <a class="monogram" href="{{ site.Home.RelPermalink }}" aria-label="RM. {{ site.Title }} — home">RM<span class="signature-dot">.</span></a>
     <nav class="site-nav" aria-label="Main navigation">
-        {{ range slice "projects" "posts" }}
+        {{ range slice "/projects" "/posts" "/about" "/now" "/uses" }}
             {{ with site.GetPage . }}
                 <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
             {{ end }}
         {{ end }}
-        {{ range site.Data.menu.entries }}{{ if eq (lower .title) "github" }}{{ with .url }}<a href="{{ . }}">GitHub <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}{{ end }}
         <button type="button" id="theme-toggle" hidden>Light mode</button>
     </nav>
 </header>
