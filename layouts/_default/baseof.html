@@ -1,3 +1,32 @@
-{{ partial "page-start.html" . }}
-{{ block "main" . }}{{ end }}
-{{ partial "page-end.html" . }}
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}">
+    {{- partial "head.html" . -}}
+    <body>
+        <div class="site-wrapper">
+            <a class="skip-link" href="#main-content">Skip to content</a>
+            {{ partial "header.html" . }}
+            <main id="main-content" tabindex="-1">
+                {{ block "main" . }}{{ end }}
+            </main>
+            {{ partial "footer.html" . }}
+        </div>
+        <script>
+          (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            if (!button) return;
+            function sync() {
+              button.textContent = root.dataset.theme === 'day' ? 'Dark mode' : 'Light mode';
+            }
+            button.addEventListener('click', function () {
+              if (root.dataset.theme === 'day') root.removeAttribute('data-theme');
+              else root.dataset.theme = 'day';
+              try { localStorage.setItem('fieldnotes-theme', root.dataset.theme === 'day' ? 'day' : 'dark'); } catch (e) {}
+              sync();
+            });
+            sync();
+            button.hidden = false;
+          }());
+        </script>
+    </body>
+</html>

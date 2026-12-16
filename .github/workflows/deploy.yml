@@ -21,10 +21,9 @@ jobs:
     env:
       HUGO_VERSION: '0.129.0'
     steps:
-      - name: Check out source and theme
+      - name: Check out source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          submodules: recursive
           persist-credentials: false
 
       - name: Install Hugo (version matching existing site)

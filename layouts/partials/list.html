@@ -17,7 +17,7 @@
                 <li class="note-row"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ len .Pages }}</span></li>
             {{ end }}
         {{ else }}
-            {{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
+            {{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "note-row.html" . }}{{ end }}
         {{ end }}
     </ul>
 </section>
