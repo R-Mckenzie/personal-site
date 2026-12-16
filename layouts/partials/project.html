@@ -1,0 +1,8 @@
+<article class="work-item">
+    <div class="section-bar">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "status.html" . }}
+    </div>
+    <p class="project-summary">{{ .Description }}</p>
+    {{ with .Params.technologies }}<p class="post-meta">{{ delimit . " · " }}</p>{{ end }}
+</article>

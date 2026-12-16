@@ -1,11 +1,23 @@
-<section class="archive" aria-labelledby="archive-title">
-    <h1 id="archive-title">{{ if and .IsSection (eq .Section "posts") }}Notes{{ else }}{{ .Title }}{{ end }}</h1>
-    {{ with .Content }}<div class="article-content">{{ . }}</div>{{ end }}
-    {{ $pages := .RegularPages }}
-    {{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ else if eq .Kind "taxonomy" }}{{ $pages = .Pages }}{{ else if eq .Kind "term" }}{{ $pages = .Pages }}{{ end }}
-    {{ if $pages }}
-    <ul class="note-list">
-        {{ range $pages.ByDate.Reverse }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
-    </ul>
+<section class="archive">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ if and .IsSection (eq .Section "posts") }}
+        <nav class="links" aria-label="Browse Field Notes">
+            {{ range slice "categories" "tags" }}
+                {{ with site.GetPage . }}{{ if .Pages }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+            {{ end }}
+            {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+        </nav>
+    {{ else }}
+        {{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">← Field Notes</a>{{ end }}
     {{ end }}
+    <ul class="note-list">
+        {{ if eq .Kind "taxonomy" }}
+            {{ range .Pages.ByTitle }}
+                <li class="note-row"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ len .Pages }}</span></li>
+            {{ end }}
+        {{ else }}
+            {{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
+        {{ end }}
+    </ul>
 </section>

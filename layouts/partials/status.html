@@ -1,0 +1,6 @@
+{{ with .Params.status }}
+    {{ if not (in (slice "Building" "Live" "Experiment" "Archived") .) }}
+        {{ errorf "Unsupported project status %q on %s" . $.RelPermalink }}
+    {{ end }}
+    <span class="project-status"><span class="status-dot" aria-hidden="true"></span>{{ . }}</span>
+{{ end }}
