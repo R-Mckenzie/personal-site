@@ -2,18 +2,22 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {{ $description := .Description | default .Summary | default (printf "%s · %s" .Title site.Title) }}
-  <meta name="description" content="{{ $description | plainify }}">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{ partial "discovery.html" . }}
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" title="{{ $.Title | default site.Title }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{ if ne .RelPermalink "/posts/" }}
   {{ with site.GetPage "/posts" }}
     {{ with .OutputFormats.Get "rss" }}
-      <link rel="alternate" type="{{ .MediaType.Type }}" title="Field Notes" href="{{ .RelPermalink }}">
+      <link rel="alternate" type="{{ .MediaType.Type }}" title="Field Notes" href="{{ .Permalink }}">
     {{ end }}
+  {{ end }}
   {{ end }}
   <script>
     try { if (localStorage.getItem('fieldnotes-theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch (e) {}
   </script>
-  {{ with site.Params.favicon }}<link rel="shortcut icon" type="image/x-icon" href="{{ . | relURL }}" />{{ end }}
   {{ $options := (dict "outputStyle" "compressed" "enableSourceMap" (not hugo.IsProduction)) }}
   {{ $sass := resources.Get "css/main.scss" }}
   {{ $style := $sass | resources.ToCSS $options | resources.Fingerprint "sha512" }}

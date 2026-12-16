@@ -43,3 +43,9 @@ Run `hugo new content lab/name.md` and preview with `hugo server -D`. Each file 
 - Add Markdown for progress notes and fill findings and outcomes when available. Empty optional fields stay hidden.
 
 To retire a page, remove links to it (including any in content/now.md) and its Markdown file, then run the link checker.
+
+## Search and sharing
+
+Give each page a distinct title and description. The title also supplies the text for the 1200 × 630 sharing card. Hugo generates cards from assets/images/fieldnotes.png during the build. Keep the Fieldnotes artwork on the right and leave the left side clear for the title.
+
+The homepage and About share one Person identity. Field Notes use BlogPosting with date and lastmod. Run `python3 scripts/check.py` to check the production metadata, internal links, sitemap, robots directive and RSS feeds. The web server must serve 404.html with HTTP status 404 for unknown paths.

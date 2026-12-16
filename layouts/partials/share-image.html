@@ -1,0 +1,14 @@
+{{/* Keep the right third clear for the Fieldnotes contours. */}}
+{{ $base := resources.Get "images/fieldnotes.png" }}
+{{ $line := "" }}
+{{ $lines := slice }}
+{{ range split (truncate 72 "…" .) " " }}
+    {{ if and $line (gt (strings.RuneCount (print $line " " .)) 20) }}
+        {{ $lines = $lines | append $line }}
+        {{ $line = "" }}
+    {{ end }}
+    {{ $line = trim (print $line " " .) " " }}
+{{ end }}
+{{ $lines = $lines | append $line }}
+{{ $text := images.Text (delimit $lines "\n") (dict "color" "#F6F4E9" "size" 54 "x" 72 "y" 200) }}
+{{ return ($base.Filter $text).Permalink }}
