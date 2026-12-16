@@ -7,3 +7,21 @@ Build with `hugo --minify --environment production --destination "$(mktemp -d)"`
 Edit the introduction and current interests in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured projects and the latest three notes by date.
 
 Create a case study with `hugo new content projects/name.md`. Use Building, Live, Experiment or Archived. The description doubles as the overview. Set lastmod on updates, featured for selection and cover (a static image path) with cover_alt if needed. Add further screenshots as Markdown images. Set draft to false to publish.
+
+## Field Notes
+
+Start a draft with one of these commands.
+
+```sh
+hugo new content --kind technical posts/my-article.md
+hugo new content --kind build-log posts/my-build.md
+hugo new content --kind retrospective posts/my-review.md
+```
+
+Preview with `hugo server -D`. Write a short description and choose a category from Engineering, Building in public, Indie hacking, Experiments or Learning. Use tags for common topics. Related notes use shared tags and categories. Use H2 and H3 headings for the contents list, automatic at 600 words. Set toc to true or false to override it. Keep filenames stable to preserve URLs. Set draft to false when ready.
+
+Run `python3 scripts/check.py` from the repository root to verify the Hugo version, production build, internal links, fragments and notes feed. No Python packages are required.
+
+## Layouts
+
+The theme supplies a posts-specific base template. Keep both local base overrides so every route uses the shared page-start and page-end partials. Fieldnotes colours, spacing and type are defined in assets/css/main.scss. Use paper and ink for surfaces and text, muted for metadata, link for actions, mark for accents and focus, and rule for separators. Check both palettes at 320px and desktop widths.
