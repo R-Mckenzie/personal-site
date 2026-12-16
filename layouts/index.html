@@ -7,16 +7,15 @@
     </div>
     {{ partial "fieldnotes-contours.html" . }}
 </section>
-{{ with .Params.featured }}
-    {{ if and .title .summary }}
+{{ with site.GetPage "/projects" }}
+    {{ $selected := first 3 (where .RegularPages.ByDate.Reverse "Params.featured" true) }}
+    {{ with $selected }}
     <section id="projects" class="featured-project" aria-labelledby="project-title">
         <div class="section-bar">
-            <p class="section-label">Featured project</p>
-            {{ with .status }}<p class="project-status"><span class="status-dot" aria-hidden="true"></span>{{ . }}</p>{{ end }}
+            <h2 id="project-title" class="section-label">Selected Work</h2>
+            <a href="{{ (site.GetPage "/projects").RelPermalink }}">All projects →</a>
         </div>
-        <h2 id="project-title">{{ .title }}</h2>
-        <p class="project-summary">{{ .summary }}</p>
-        {{ if and .url .action }}<a href="{{ .url }}">{{ .action }} <span aria-hidden="true">↗</span></a>{{ end }}
+        {{ range . }}{{ partial "project.html" . }}{{ end }}
     </section>
     {{ end }}
 {{ end }}
@@ -24,12 +23,18 @@
     {{ $posts := .RegularPagesRecursive.ByDate.Reverse }}
     {{ if $posts }}
     <section class="engineering-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title" class="section-label">Engineering notes</h2>
+        <h2 id="notes-title" class="section-label">Field Notes</h2>
         <ul class="note-list">
             {{ range first 3 $posts }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
         </ul>
         <a class="archive-link" href="{{ .RelPermalink }}">All notes <span aria-hidden="true">→</span></a>
     </section>
     {{ end }}
+{{ end }}
+{{ with .Params.exploring }}
+<section class="engineering-notes exploring">
+    <h2 class="section-label">Currently Exploring</h2>
+    <p class="project-summary">{{ . }}</p>
+</section>
 {{ end }}
 {{ end }}

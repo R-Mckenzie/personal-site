@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="archive">
+    <h1>{{ .Title }}</h1>
+    {{ range .RegularPages.ByDate.Reverse }}{{ partial "project.html" . }}{{ end }}
+</section>
+{{ end }}

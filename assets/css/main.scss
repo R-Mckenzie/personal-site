@@ -59,7 +59,10 @@ h4,h5,h6 { font-size: 1.25rem; }
 .section-label { margin: 0; text-transform: uppercase; letter-spacing: .08em; }
 .project-status { margin: 0; display: inline-flex; align-items: center; gap: 8px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mark); flex: none; }
-.featured-project h2 { margin: 24px 0 12px; }
+.work-item { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.work-item h2 { font-size: 1.8rem; margin: 0; }
+.work-item .project-summary, .work-item .post-meta, .exploring p { margin: 10px 0 0; }
+.exploring { margin-top: 40px; }
 .project-summary { max-width: 62ch; margin: 0 0 16px; }
 .note-list { list-style: none; padding: 0; margin: 0; }
 .note-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
