@@ -19,23 +19,4 @@
     </section>
     {{ end }}
 {{ end }}
-{{ with site.GetPage "/posts" }}
-    {{ $posts := .RegularPagesRecursive.ByDate.Reverse }}
-    {{ if $posts }}
-    <section class="engineering-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title" class="section-label">Field Notes</h2>
-        <ul class="note-list">
-            {{ range first 3 $posts }}{{ partial "note-row.html" . }}{{ end }}
-        </ul>
-        <a class="archive-link" href="{{ .RelPermalink }}">All notes <span aria-hidden="true">→</span></a>
-    </section>
-    {{ end }}
-{{ end }}
-{{ with site.GetPage "/now" }}
-<section class="engineering-notes exploring">
-    <h2 class="section-label">Currently Exploring</h2>
-    <p class="project-summary">{{ .Description }}</p>
-    <a class="archive-link" href="{{ .RelPermalink }}">What I’m doing now →</a>
-</section>
-{{ end }}
 {{ end }}

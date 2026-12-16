@@ -1,23 +1,7 @@
 <section class="archive">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
-    {{ if and .IsSection (eq .Section "posts") }}
-        <nav class="links" aria-label="Browse Field Notes">
-            {{ range slice "categories" "tags" }}
-                {{ with site.GetPage . }}{{ if .Pages }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
-            {{ end }}
-            {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
-        </nav>
-    {{ else }}
-        {{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">← Field Notes</a>{{ end }}
-    {{ end }}
     <ul class="note-list">
-        {{ if eq .Kind "taxonomy" }}
-            {{ range .Pages.ByTitle }}
-                <li class="note-row"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ len .Pages }}</span></li>
-            {{ end }}
-        {{ else }}
-            {{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "note-row.html" . }}{{ end }}
-        {{ end }}
+        {{ range .RegularPages.ByDate.Reverse }}{{ partial "project.html" . }}{{ end }}
     </ul>
 </section>

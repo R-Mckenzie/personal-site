@@ -3,17 +3,9 @@ baseURL = 'https://rossmckenzie.dev/'
 languageCode = 'en-gb'
 title = 'Ross Mckenzie'
 
-[related]
-includeNewer = true
-threshold = 50
-
-[[related.indices]]
-name = "tags"
-weight = 100
-
-[[related.indices]]
-name = "categories"
-weight = 60
-
 [markup.highlight]
 noClasses = false
+
+[taxonomies]
+tag = ""
+category = ""

@@ -4,7 +4,7 @@
     <h1>Page not found</h1>
     <p>That address doesn’t lead to a page here. Try one of these starting points.</p>
     <nav class="links" aria-label="Explore the site">
-        {{ range slice "/" "/projects" "/lab" "/posts" }}
+        {{ range slice "/" "/projects" "/about" }}
             {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title | default "Home" }}</a>{{ end }}
         {{ end }}
     </nav>

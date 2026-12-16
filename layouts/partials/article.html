@@ -1,8 +1,5 @@
 <article class="article">
-    {{ $note := eq .Section "posts" }}
-    {{ if $note }}
-        {{ with site.GetPage "/posts" }}<a class="back-link" href="{{ .RelPermalink }}">← Field Notes</a>{{ end }}
-    {{ else }}{{ partial "back_link.html" . }}{{ end }}
+    {{ partial "back_link.html" . }}
     <header class="article-header">
         <h1>{{ .Title }}</h1>
         {{ if .Params.show_updated }}
@@ -10,31 +7,11 @@
         {{ else if not .Date.IsZero }}
             <p class="post-meta">
                 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-                {{ if $note }} · {{ .ReadingTime }} min read{{ end }}
             </p>
-        {{ end }}
-        {{ if $note }}
-            <div class="links">
-                {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
-                {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
-            </div>
         {{ end }}
     </header>
     {{ if and (.Param "toc" | default (ge .WordCount 600)) (in .TableOfContents "<li>") }}
         <aside aria-label="Contents" class="toc">{{ .TableOfContents }}</aside>
     {{ end }}
     <div class="article-content">{{ .Content }}</div>
-    {{ if $note }}
-        {{ $notes := (site.GetPage "/posts").RegularPagesRecursive }}
-        {{ with first 3 ($notes.Related .) }}
-            <section class="related">
-                <h2 class="section-label">Related notes</h2>
-                <ul class="note-list">{{ range . }}{{ partial "note-row.html" . }}{{ end }}</ul>
-            </section>
-        {{ end }}
-        <nav class="links adjacent" aria-label="Adjacent notes">
-            {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">Older · {{ .Title }}</a>{{ end }}
-            {{ with .NextInSection }}<a href="{{ .RelPermalink }}">Newer · {{ .Title }}</a>{{ end }}
-        </nav>
-    {{ end }}
 </article>
