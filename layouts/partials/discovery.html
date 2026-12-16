@@ -1,0 +1,41 @@
+{{ $name := .Title | default site.Title }}
+{{ $description := .Description | default .Summary | plainify | truncate 160 }}
+{{ if eq .Kind "taxonomy" }}
+    {{ $description = printf "Browse Ross Mckenzie’s Field Notes by %s, with links to the articles in each collection." (lower .Title) }}
+{{ else if eq .Kind "term" }}
+    {{ $description = printf "Field Notes on %s by Ross Mckenzie, ordered from the newest article to the oldest." .Title }}
+{{ end }}
+{{ if eq .Kind "404" }}
+    <title>Page not found · {{ site.Title }}</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="This page could not be found. Browse projects, experiments and Field Notes by Ross Mckenzie.">
+{{ else }}
+    {{ $article := and .IsPage (eq .Section "posts") }}
+    {{ $image := partial "share-image.html" $name }}
+    <title>{{ $name }}{{ if not .IsHome }} · {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ $name }}">
+    <meta property="og:type" content="{{ cond $article "article" "website" }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:image" content="{{ $image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ $name }} on rossmckenzie.dev">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $image }}">
+    {{ if or .IsHome (eq . (site.GetPage "/about")) $article }}
+        {{ $profiles := slice }}
+        {{ range site.Data.menu.entries }}
+            {{ if in (slice "github" "linkedin") (lower .title) }}{{ $profiles = $profiles | append .url }}{{ end }}
+        {{ end }}
+        {{ $person := dict "@id" (print site.Home.Permalink "#person") "@type" "Person" "name" site.Title "url" site.Home.Permalink "sameAs" $profiles }}
+        {{ $schema := $person }}
+        {{ if $article }}
+            {{ $schema = dict "@type" "BlogPosting" "headline" .Title "description" $description "author" $person "mainEntityOfPage" .Permalink "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" $image }}
+        {{ end }}
+        <script type="application/ld+json">{{ merge $schema (dict "@context" "https://schema.org") | jsonify | safeJS }}</script>
+    {{ end }}
+{{ end }}

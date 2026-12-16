@@ -1,3 +1,4 @@
+enableRobotsTXT = true
 baseURL = 'https://rossmckenzie.dev/'
 languageCode = 'en-gb'
 title = 'Ross Mckenzie'

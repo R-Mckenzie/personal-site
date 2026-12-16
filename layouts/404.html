@@ -1,8 +1,12 @@
 {{ define "main" }}
-
-{{- partial "back_link.html" . -}}
-
-<header>
-    <h1>404 Not Found</h1>
-</header>
+<section class="archive">
+    <p class="location">404</p>
+    <h1>Page not found</h1>
+    <p>That address doesn’t lead to a page here. Try one of these starting points.</p>
+    <nav class="links" aria-label="Explore the site">
+        {{ range slice "/" "/projects" "/lab" "/posts" }}
+            {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title | default "Home" }}</a>{{ end }}
+        {{ end }}
+    </nav>
+</section>
 {{ end }}
