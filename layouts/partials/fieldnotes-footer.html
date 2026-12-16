@@ -1,0 +1,11 @@
+<footer class="site-footer">
+    <span>{{ site.Title }}</span>
+    <nav aria-label="Profile links">
+        {{ range site.Data.menu.entries }}
+            {{ if in (slice "github" "linkedin") (lower .title) }}
+                {{ $title := "GitHub" }}{{ if eq (lower .title) "linkedin" }}{{ $title = "LinkedIn" }}{{ end }}
+                {{ with .url }}<a href="{{ . }}">{{ $title }}</a>{{ end }}
+            {{ end }}
+        {{ end }}
+    </nav>
+</footer>

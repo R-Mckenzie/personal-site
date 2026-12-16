@@ -1,0 +1,11 @@
+<article class="article">
+    {{ if eq .Section "posts" }}
+        {{ with site.GetPage "/posts" }}<a class="back-link" href="{{ .RelPermalink }}">← All notes</a>{{ end }}
+    {{ else }}<a class="back-link" href="{{ site.Home.RelPermalink }}">← Home</a>{{ end }}
+    <header class="article-header">
+        <h1>{{ .Title }}</h1>
+        {{ if not .Date.IsZero }}<p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (site.Params.theme_config.date_format | default "2 Jan 2006") }}</time></p>{{ end }}
+    </header>
+    {{ if .Params.toc }}<aside aria-label="Table of contents"{{ if .Params.tocBorder }} class="toc"{{ end }}>{{ .TableOfContents }}</aside>{{ end }}
+    <div class="article-content">{{ .Content }}</div>
+</article>
