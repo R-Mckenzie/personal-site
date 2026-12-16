@@ -1,11 +1,10 @@
 {{ define "main" }}
 <section class="intro" aria-labelledby="intro-title">
     <div class="intro-copy">
-        <p class="location">55°57′ N · Edinburgh, Scotland</p>
-        <h1 id="intro-title">{{ site.Title }}<span class="signature-dot">.</span></h1>
+        <h1 id="intro-title">{{ delimit (split site.Title " ") "<br>" | safeHTML }}<span class="signature-dot">.</span></h1>
         <div class="intro-prose">{{ .Content }}</div>
+        {{ with site.GetPage "/about" }}<a class="cta" href="{{ .RelPermalink }}">More about me <span aria-hidden="true">→</span></a>{{ end }}
     </div>
-    {{ partial "contours.html" . }}
 </section>
 {{ with site.GetPage "/projects" }}
     {{ $selected := first 3 (where .RegularPages.ByDate.Reverse "Params.featured" true) }}
