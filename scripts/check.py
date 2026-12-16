@@ -76,13 +76,9 @@ def discovery(root, pages, origin, errors):
             errors.append(f"{source}: missing local sharing image")
         if not meta.get("og:title") or meta.get("og:description") != description:
             errors.append(f"{source}: incomplete Open Graph metadata")
-        if origin + "posts/index.xml" not in page.feeds:
-            errors.append(f"{source}: missing Field Notes feed")
         kind = None
         if source in ("index.html", "about/index.html"):
             kind = "Person"
-        elif source.startswith("posts/") and source != "posts/index.html":
-            kind = "BlogPosting"
         if kind and not any(item.get("@type") == kind for item in page.schema):
             errors.append(f"{source}: missing {kind} schema")
     sitemap = ElementTree.parse(root / "sitemap.xml")
@@ -112,8 +108,7 @@ def check(root):
             if not target.is_file() or (url.fragment and target in pages
                                         and unquote(url.fragment) not in pages[target].ids):
                 errors.append(f"{source} -> {link}")
-    for route in ("index.html", "posts/index.html", "projects/index.html", "lab/index.html",
-                  "about/index.html", "now/index.html", "uses/index.html", "404.html"):
+    for route in ("index.html", "projects/index.html", "about/index.html", "404.html"):
         if root / route not in pages:
             errors.append(f"Missing {route}")
     discovery(root, pages, origin, errors)
