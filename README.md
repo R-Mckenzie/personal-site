@@ -4,7 +4,7 @@ Use Hugo **Extended 0.129.0** as pinned in .github/workflows/deploy.yml. Initial
 
 Build with `hugo --minify --environment production --destination "$(mktemp -d)"`. The tracked public directory includes historical theme examples. Only a fresh build represents the site. Leave generated files out of commits.
 
-Edit the introduction and current interests in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured projects and the latest three notes by date.
+Edit the introduction in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured projects and the latest three notes by date.
 
 Create a case study with `hugo new content projects/name.md`. Use Building, Live, Experiment or Archived. The description doubles as the overview. Set lastmod on updates, featured for selection and cover (a static image path) with cover_alt if needed. Add further screenshots as Markdown images. Set draft to false to publish.
 
@@ -25,3 +25,9 @@ Run `python3 scripts/check.py` from the repository root to verify the Hugo versi
 ## Layouts
 
 The theme supplies a posts-specific base template. Keep both local base overrides so every route uses the shared page-start and page-end partials. Fieldnotes colours, spacing and type are defined in assets/css/main.scss. Use paper and ink for surfaces and text, muted for metadata, link for actions, mark for accents and focus, and rule for separators. Check both palettes at 320px and desktop widths.
+
+## Personal pages
+
+Edit content/about.md for the profile and content/uses.md for tools and workflows. Keep personal details limited to information intended for publication.
+
+Update content/now.md in one place. Its description also appears under Currently Exploring on the homepage. Change lastmod (YYYY-MM-DD) when updating the page and leave show_updated enabled. These pages live outside the posts section so they stay out of the Field Notes archive and feed.

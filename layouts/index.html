@@ -31,10 +31,11 @@
     </section>
     {{ end }}
 {{ end }}
-{{ with .Params.exploring }}
+{{ with site.GetPage "/now" }}
 <section class="engineering-notes exploring">
     <h2 class="section-label">Currently Exploring</h2>
-    <p class="project-summary">{{ . }}</p>
+    <p class="project-summary">{{ .Description }}</p>
+    <a class="archive-link" href="{{ .RelPermalink }}">What I’m doing now →</a>
 </section>
 {{ end }}
 {{ end }}

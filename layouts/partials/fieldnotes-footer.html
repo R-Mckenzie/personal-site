@@ -1,5 +1,5 @@
 <footer class="site-footer">
-    {{ if .IsHome }}<h2 class="section-label">Contact</h2>{{ else }}<span>{{ site.Title }}</span>{{ end }}
+    {{ if or .IsHome (eq . (site.GetPage "/about")) }}<h2 class="section-label">Contact</h2>{{ else }}<span>{{ site.Title }}</span>{{ end }}
     <nav aria-label="Profile links">
         {{ range site.Data.menu.entries }}
             {{ if in (slice "github" "linkedin") (lower .title) }}
