@@ -31,3 +31,15 @@ The theme supplies a posts-specific base template. Keep both local base override
 Edit content/about.md for the profile and content/uses.md for tools and workflows. Keep personal details limited to information intended for publication.
 
 Update content/now.md in one place. Its description also appears under Currently Exploring on the homepage. Change lastmod (YYYY-MM-DD) when updating the page and leave show_updated enabled. These pages live outside the posts section so they stay out of the Field Notes archive and feed.
+
+## Lab
+
+Run `hugo new content lab/name.md` and preview with `hugo server -D`. Each file creates a landing page at /lab/name/ and appears on /lab/ once published. Set draft to false when ready.
+
+- Use title for the product name and description for the benefit. Add problem, hypothesis and a project status (Building, Live, Experiment or Archived).
+- Date controls publication order. Set started separately to the actual start date (YYYY-MM-DD) if known.
+- Set live to a working demo or product URL and cta to its link text. Set waitlist only to a working hosted signup page.
+- For a screenshot in static/images, use preview = "/images/example.webp" and supply descriptive preview_alt.
+- Add Markdown for progress notes and fill findings and outcomes when available. Empty optional fields stay hidden.
+
+To retire a page, remove links to it (including any in content/now.md) and its Markdown file, then run the link checker.

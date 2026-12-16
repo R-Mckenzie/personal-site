@@ -38,7 +38,7 @@ def check(root):
             if not target.is_file() or (url.fragment and target in pages
                                         and unquote(url.fragment) not in pages[target].ids):
                 errors.append(f"{source} -> {link}")
-    for route in ("index.html", "posts/index.html", "projects/index.html",
+    for route in ("index.html", "posts/index.html", "projects/index.html", "lab/index.html",
                   "about/index.html", "now/index.html", "uses/index.html", "404.html"):
         if root / route not in pages:
             errors.append(f"Missing {route}")

@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="article">
+    {{ with .Parent }}<a class="back-link" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    <header class="article-header">
+        <div class="section-bar">
+            {{ partial "status.html" . }}
+            {{ with .Params.started }}
+                <span class="location">Started <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "2 Jan 2006" . }}</time></span>
+            {{ end }}
+        </div>
+        <h1>{{ .Title }}</h1>
+        <p class="intro-prose project-summary">{{ .Description }}</p>
+        {{ if or .Params.live .Params.waitlist }}
+            <div class="links">
+                {{ with .Params.live }}<a href="{{ . }}">{{ $.Params.cta | default "Try it" }} →</a>{{ end }}
+                {{ with .Params.waitlist }}<a href="{{ . }}">Join the waitlist →</a>{{ end }}
+            </div>
+        {{ end }}
+    </header>
+    <div class="article-content">
+        {{ with .Params.preview }}
+            {{ if not $.Params.preview_alt }}{{ errorf "Add preview_alt on %s" $.RelPermalink }}{{ end }}
+            <img src="{{ . | relURL }}" alt="{{ $.Params.preview_alt }}">
+        {{ end }}
+        {{ with .Params.problem }}<h2>The problem</h2><p>{{ . }}</p>{{ end }}
+        {{ with .Params.hypothesis }}<h2>What I’m testing</h2><p>{{ . }}</p>{{ end }}
+        {{ .Content }}
+        {{ with .Params.findings }}<h2>Findings</h2><p>{{ . }}</p>{{ end }}
+        {{ with .Params.outcomes }}<h2>Outcomes</h2><p>{{ . }}</p>{{ end }}
+    </div>
+</article>
+{{ end }}
