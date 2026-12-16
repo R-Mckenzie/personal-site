@@ -2,7 +2,7 @@
 title = "Publishing rossmckenzie.dev"
 date = 2026-12-16
 status = "Live"
-featured = true
+featured = false
 description = "I automated deployment from GitHub so I can publish updates to this Hugo site with a push."
 technologies = ["Hugo", "GitHub Actions", "rsync"]
 repository = "https://github.com/R-Mckenzie/personal-site"
