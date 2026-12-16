@@ -1,12 +1,35 @@
 {{ define "main" }}
-
-<header>
-    <h1>{{ $.Site.Title }}</h1>
-    {{- if $.Site.Params.theme_config.show_description -}}
-        <p>{{ $.Site.Params.description }}</p>
-    {{- end -}}
-</header>
-{{ .Content }}
-{{ partial "menu_item.html" (dict "context" . "collection" $.Site.Data.menu.entries) }}
-
+<section class="intro" aria-labelledby="intro-title">
+    <div class="intro-copy">
+        <p class="location">55°57′ N · Edinburgh, Scotland</p>
+        <h1 id="intro-title">{{ site.Title }}<span class="signature-dot">.</span></h1>
+        <div class="intro-prose">{{ .Content }}</div>
+    </div>
+    {{ partial "fieldnotes-contours.html" . }}
+</section>
+{{ with .Params.featured }}
+    {{ if and .title .summary }}
+    <section id="projects" class="featured-project" aria-labelledby="project-title">
+        <div class="section-bar">
+            <p class="section-label">Featured project</p>
+            {{ with .status }}<p class="project-status"><span class="status-dot" aria-hidden="true"></span>{{ . }}</p>{{ end }}
+        </div>
+        <h2 id="project-title">{{ .title }}</h2>
+        <p class="project-summary">{{ .summary }}</p>
+        {{ if and .url .action }}<a href="{{ .url }}">{{ .action }} <span aria-hidden="true">↗</span></a>{{ end }}
+    </section>
+    {{ end }}
+{{ end }}
+{{ with site.GetPage "/posts" }}
+    {{ $posts := .RegularPagesRecursive.ByDate.Reverse }}
+    {{ if $posts }}
+    <section class="engineering-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title" class="section-label">Engineering notes</h2>
+        <ul class="note-list">
+            {{ range first 3 $posts }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
+        </ul>
+        <a class="archive-link" href="{{ .RelPermalink }}">All notes <span aria-hidden="true">→</span></a>
+    </section>
+    {{ end }}
+{{ end }}
 {{ end }}

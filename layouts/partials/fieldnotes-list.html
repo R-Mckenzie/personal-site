@@ -1,0 +1,11 @@
+<section class="archive" aria-labelledby="archive-title">
+    <h1 id="archive-title">{{ if and .IsSection (eq .Section "posts") }}Notes{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Content }}<div class="article-content">{{ . }}</div>{{ end }}
+    {{ $pages := .RegularPages }}
+    {{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ else if eq .Kind "taxonomy" }}{{ $pages = .Pages }}{{ else if eq .Kind "term" }}{{ $pages = .Pages }}{{ end }}
+    {{ if $pages }}
+    <ul class="note-list">
+        {{ range $pages.ByDate.Reverse }}{{ partial "fieldnotes-note-row.html" . }}{{ end }}
+    </ul>
+    {{ end }}
+</section>
