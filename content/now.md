@@ -2,12 +2,12 @@
 title = "Now"
 lastmod = 2026-12-16
 show_updated = true
-description = "I’m building a new meal planner app. It’s a separate project from the meal planning experiment in my archive."
+description = "I’m building Cibaria to make it easier to plan meals for the week."
 +++
 
 ## Building
 
-I’m building a new meal planner app. The [Meal Planner experiment]({{< relref "/projects/meal-planner" >}}) in my archive is a different project.
+I’m building [Cibaria]({{< relref "/lab/cibaria" >}}) to help people plan their weekly meals. The [Meal Planner experiment]({{< relref "/projects/meal-planner" >}}) in my archive is a different project.
 
 ## Learning
 
@@ -19,4 +19,4 @@ I’m working out how to share early product ideas here. What does someone need 
 
 ## Next goal
 
-Give experiments a home of their own, with space to record the question behind each one and what happened when I tried it.
+Make it easier to put together a week’s worth of meals with Cibaria.
