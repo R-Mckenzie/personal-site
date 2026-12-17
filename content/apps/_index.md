@@ -7,4 +7,9 @@ aliases = ["/projects/"]
 slug = "tempo"
 title = "Tempo"
 description = "Break tasks into subtasks and track deadlines with live countdowns. Tempo saves your list in this browser."
+
+[[params.apps]]
+slug = "greek"
+title = "New Testament Greek"
+description = "Study the whole New Testament by frequency or choose a book and learn Greek words in reading or frequency order. Practise in both directions and back up your progress."
 +++
