@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Testament Greek | Vocabulary practice</title>
+<meta name="description" content="Practise New Testament Greek and English flashcards with frequency-based vocabulary and spaced reviews.">
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script>
+<script defer src="study.js"></script>
+</head>
+<body>
+<header><a href="../">← Apps</a><label>New words per day <select id="limit"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label></header>
+<main>
+<h1>New Testament Greek</h1>
+<div class="filters">
+<label>Study selection<select id="book"><option value="NT">Entire New Testament</option></select></label>
+<label>New word order<select id="order"><option value="frequency">Most frequent first</option><option value="appearance">First appearance</option></select></label>
+</div>
+<div class="row"><span id="progress"></span><span id="due"></span></div>
+<progress id="bar" aria-label="Words introduced"></progress>
+<p id="warning" role="alert"></p>
+<section aria-live="polite">
+<div class="row"><strong id="direction"></strong><span id="kind"></span></div>
+<div class="face">
+<h2 id="prompt"></h2>
+<div id="answer"></div>
+<button id="hint" hidden>First letter</button>
+</div>
+<div id="reference"></div>
+</section>
+<div id="actions"></div>
+<p id="keys"></p>
+<details><summary>Study guide &amp; backups</summary>
+<p>Recall the answer aloud, then reveal it and rate your recall. Due cards in your selection come first. Choose a book to study by frequency or in reading order. New words appear in groups of five followed by the reverse cards. Progress and the daily limit are shared across books. Each direction has its own schedule.</p>
+<p>Again brings the card back in one minute. Hard, Good and Easy give progressively longer intervals. The first verse reference and optional hint can help distinguish synonyms. Glosses are brief and depend on context.</p>
+<p>Progress stays in this browser. Download a backup before clearing site data or moving devices.</p>
+<button id="backup">Download backup</button>
+<button id="restore">Restore backup</button><input type="file" id="file" accept=".json" hidden>
+<p>Dictionary forms, glosses and references adapted from <a href="https://STEPBible.github.io/STEPBible-Data/">Tyndale House, STEPBible.org TAGNT</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Counts use NA28 tags across all 27 books, splitting combined entries and grouping identical headwords.</p>
+</details>
+<noscript>Enable JavaScript to study these cards.</noscript>
+</main>
+</body>
+</html>
