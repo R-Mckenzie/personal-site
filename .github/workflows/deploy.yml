@@ -48,6 +48,7 @@ jobs:
           hugo version
           hugo --minify --environment production --destination "$RUNNER_TEMP/site-output"
           test -s "$RUNNER_TEMP/site-output/index.html"
+          cmp static/apps/tempo/index.html "$RUNNER_TEMP/site-output/apps/tempo/index.html"
 
       - name: Deploy to Vultr via SSH and rsync
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

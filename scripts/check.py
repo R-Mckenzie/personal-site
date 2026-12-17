@@ -57,6 +57,9 @@ def discovery(root, pages, origin, errors):
     titles, descriptions = set(), set()
     for path, page in pages.items():
         source = path.relative_to(root).as_posix()
+        # Static apps and the old section redirect are outside Hugo discovery.
+        if source == "projects/index.html" or Path("static", source).is_file():
+            continue
         meta = page.meta
         if source == "404.html":
             if meta.get("robots") != "noindex" or page.canonicals:
@@ -108,7 +111,7 @@ def check(root):
             if not target.is_file() or (url.fragment and target in pages
                                         and unquote(url.fragment) not in pages[target].ids):
                 errors.append(f"{source} -> {link}")
-    for route in ("index.html", "projects/index.html", "about/index.html", "404.html"):
+    for route in ("index.html", "projects/index.html", "apps/index.html", "apps/tempo/index.html", "about/index.html", "404.html"):
         if root / route not in pages:
             errors.append(f"Missing {route}")
     discovery(root, pages, origin, errors)
