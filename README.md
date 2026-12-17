@@ -4,9 +4,11 @@ Use Hugo **Extended 0.129.0** as pinned in .github/workflows/deploy.yml. Run `hu
 
 Build with `hugo --minify --environment production --destination "$(mktemp -d)"`. Generated output and caches are ignored by Git.
 
-Edit the introduction in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured projects.
+Edit the introduction in content/_index.md and contact URLs in data/menu.toml. The homepage takes up to three featured case studies.
 
-Create a case study with `hugo new content projects/name.md`. Use Building, Live, Experiment or Archived. The description doubles as the overview. Set lastmod on updates, featured for selection and cover (a static image path) with cover_alt if needed. Add further screenshots as Markdown images. Set draft to false to publish.
+To add a standalone app, put its files in `static/apps/<slug>/` with an `index.html` entry point. Add a matching `[[params.apps]]` entry in `content/apps/_index.md`. Reserve that slug for the app so a Hugo case study cannot overwrite it.
+
+Create a case study with `hugo new content apps/name.md`. Use Building, Live, Experiment or Archived. The description doubles as the overview. Set lastmod on updates, featured for selection and cover (a static image path) with cover_alt if needed. Add further screenshots as Markdown images. Set draft to false to publish.
 
 ## Search and sharing
 

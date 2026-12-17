@@ -6,13 +6,13 @@
         {{ with site.GetPage "/about" }}<a class="cta" href="{{ .RelPermalink }}">More about me <span aria-hidden="true">→</span></a>{{ end }}
     </div>
 </section>
-{{ with site.GetPage "/projects" }}
+{{ with site.GetPage "/apps" }}
     {{ $selected := first 3 (where .RegularPages.ByDate.Reverse "Params.featured" true) }}
     {{ with $selected }}
-    <section id="projects" class="featured-project" aria-labelledby="project-title">
+    <section id="apps" class="featured-project" aria-labelledby="project-title">
         <div class="section-bar">
-            <h2 id="project-title" class="section-label">Selected Work</h2>
-            <a href="{{ (site.GetPage "/projects").RelPermalink }}">All projects →</a>
+            <h2 id="project-title" class="section-label">Selected Apps</h2>
+            <a href="{{ (site.GetPage "/apps").RelPermalink }}">All apps →</a>
         </div>
         {{ range . }}{{ partial "project.html" . }}{{ end }}
     </section>
