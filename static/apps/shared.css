@@ -13,10 +13,10 @@
   --danger: #ff9999;
   --radius: 12px;
   --shadow: 0 12px 40px #0004;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   background: var(--bg);
   color: var(--text);
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--mono);
 }
 :root[data-theme="day"] {
   color-scheme: light;
