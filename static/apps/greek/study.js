@@ -92,6 +92,7 @@ function queue(now) {
 function action(label, handler, interval) {
   const button = document.createElement('button');
   button.textContent = label;
+  if (label === 'Show answer' || label === 'Good') button.className = 'primary';
   if (interval !== undefined) {
     const small = document.createElement('small');
     small.textContent = interval ? interval + (interval === 1 ? ' day' : ' days') : '1 min';
