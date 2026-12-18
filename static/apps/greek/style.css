@@ -20,13 +20,14 @@ small {display:block;font-weight:400}
 details {margin:32px 0;font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 summary {color:var(--accent)}
 #warning {color:var(--warn)}
-.filters {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;font-size:14px;color:var(--muted)}
-.filters select {display:block;width:100%;margin-top:5px;padding:10px;color:var(--text)}
+.filters {display:grid;grid-template-columns:1fr 1fr .75fr;gap:14px;margin-bottom:22px;font-size:14px;color:var(--muted)}
+.filters select,.filters input {display:block;width:100%;margin-top:5px;padding:10px;color:var(--text)}
+.filters input {background:var(--panel2);border:1px solid var(--control);border-radius:8px;min-height:44px}
 .filters label {min-width:0}
 section :focus-visible {outline-color:#983913}
 .row {font-variant-numeric:tabular-nums}
 #warning:empty {display:none}
-@media(max-width:480px) {.filters {grid-template-columns:1fr;gap:8px}}
+@media(max-width:640px) {.filters {grid-template-columns:1fr;gap:8px}}
 @media (max-height: 800px) {
   .masthead {margin-block:16px}
   .filters {margin-bottom:12px}

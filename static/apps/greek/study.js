@@ -13,14 +13,13 @@ const names = {
 };
 for (const code of Object.keys(books)) el('book').add(new Option(names[code], code));
 
-let state = {version:1, limit:10, cards:{}, book:'NT', order:'frequency'};
+let state = {version:1, limit:10, cards:{}, book:'NT', order:'frequency', under:null};
 
 function selection() {
-  if (state.book === 'NT') return deck;
-  const rows = books[state.book].map(([index, count, verse]) =>
+  const rows = state.book === 'NT' ? deck : books[state.book].map(([index, count, verse]) =>
     [deck[index][0], deck[index][1], count, state.book + ' ' + verse]);
-  if (state.order === 'frequency') rows.sort((a,b) => b[2]-a[2]);
-  return rows;
+  if (state.book !== 'NT' && state.order === 'frequency') rows.sort((a,b) => b[2]-a[2]);
+  return state.under === null ? rows : rows.filter(row => row[2] < state.under);
 }
 let current, revealed, timer, blocked = false;
 
@@ -36,6 +35,8 @@ function parse(text) {
   }
   data.book ??= 'NT';
   data.order ??= 'frequency';
+  data.under ??= null;
+  if (data.under !== null && (!Number.isSafeInteger(data.under) || data.under < 1)) throw Error();
   if (typeof data.book !== 'string' || (data.book !== 'NT' && !Object.hasOwn(books, data.book)) ||
       !['frequency','appearance'].includes(data.order)) throw Error();
   return data;
@@ -110,10 +111,11 @@ function render() {
   current = item;
   el('limit').value = state.limit;
   el('book').value = state.book;
+  el('under').value = state.under ?? '';
   el('order').disabled = state.book === 'NT';
   el('order').value = state.book === 'NT' ? 'frequency' : state.order;
   el('progress').textContent = introduced + ' / ' + total.toLocaleString() + ' words started';
-  el('bar').max = total;
+  el('bar').max = total || 1;
   el('bar').value = introduced;
   el('due').textContent = count + ' due';
   el('actions').replaceChildren();
@@ -121,6 +123,18 @@ function render() {
   el('hint').hidden = !item?.reverse;
   el('hint').textContent = 'First letter';
   el('prompt').lang = 'en';
+  if (!total) {
+    el('direction').textContent = 'No matching words';
+    el('kind').textContent = '';
+    el('prompt').textContent = 'Try a higher number';
+    el('reference').textContent = '';
+    el('keys').textContent = '';
+    action('Clear frequency filter', () => {
+      state.under = null;
+      save();
+    });
+    return;
+  }
   if (!item) {
     el('direction').textContent = 'Session complete';
     el('kind').textContent = '';
@@ -167,6 +181,14 @@ for (const field of ['book','order']) {
     save();
   };
 }
+el('under').oninput = ({target}) => {
+  if (!target.validity.valid) return;
+  state.under = target.value === '' ? null : target.valueAsNumber;
+  save();
+};
+el('under').onblur = ({target}) => {
+  if (!target.validity.valid) target.value = state.under ?? '';
+};
 el('limit').onchange = event => {
   state.limit = Number(event.target.value);
   save();
