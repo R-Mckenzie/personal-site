@@ -126,7 +126,7 @@ export function validate(data) {
     /^[a-f0-9-]{36}$/.test(id) &&
     !ids.has(id) &&
     ids.add(id);
-  const check = (ok, msg = "Invalid Canny data.") => {
+  const check = (ok, msg = "Invalid Ledger data.") => {
     if (!ok) throw Error(msg);
   };
   check(

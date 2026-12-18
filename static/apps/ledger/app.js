@@ -12,7 +12,8 @@ import {
 const $ = (s) => document.querySelector(s);
 const dialog = $("dialog"),
   form = $("form");
-const key = "canny.v1";
+const key = "ledger.v1";
+const legacyKey = "canny.v1";
 const today = () => new Date().toLocaleDateString("sv-SE");
 let month = today().slice(0, 7),
   tab = "Monthly plan",
@@ -142,7 +143,9 @@ function render() {
     )
     .join("");
   const main = $("main");
-  const lastBackup = localStorage.getItem("canny.lastBackup");
+  const lastBackup =
+    localStorage.getItem("ledger.lastBackup") ||
+    localStorage.getItem("canny.lastBackup");
   $("header button").textContent =
     (data.entries.length || data.plan.length) && (!lastBackup || lastBackup < today().slice(0, 7))
       ? "Data & backups · Due"
@@ -416,7 +419,7 @@ function download(ext, body) {
       type: ext === "json" ? "application/json" : "text/csv",
     }),
   );
-  a.download = `canny-${today()}.${ext}`;
+  a.download = `ledger-${today()}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -437,7 +440,7 @@ function backup() {
       if (
         dialog.open &&
         event.target.isConnected &&
-        confirm("Replace all Canny records with this backup?")
+        confirm("Replace all Ledger records with this backup?")
       )
         save(next);
     } catch {
@@ -496,7 +499,7 @@ document.addEventListener("click", (event) => {
       return backup();
     case "json":
       download("json", JSON.stringify(data));
-      localStorage.setItem("canny.lastBackup", today().slice(0, 7));
+      localStorage.setItem("ledger.lastBackup", today().slice(0, 7));
       return render();
     case "csv":
       return csv();
@@ -536,6 +539,10 @@ document.addEventListener("click", (event) => {
 });
 try {
   snapshot = localStorage.getItem(key);
+  if (snapshot === null) {
+    snapshot = localStorage.getItem(legacyKey);
+    if (snapshot !== null) localStorage.setItem(key, snapshot);
+  }
   data =
     snapshot === null
       ? { version: 1, entries: [], items: [], limits: [] }
@@ -545,6 +552,6 @@ try {
   render();
 } catch {
   $("main").textContent =
-    "Unable to read Canny data. Check browser storage access before reloading.";
+    "Unable to read Ledger data. Check browser storage access before reloading.";
   document.querySelectorAll("button").forEach((b) => (b.disabled = true));
 }

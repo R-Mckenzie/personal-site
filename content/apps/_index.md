@@ -4,9 +4,9 @@ description = "Standalone apps by Ross Mckenzie that run in your browser."
 aliases = ["/projects/"]
 
 [[params.apps]]
-slug = "canny"
-title = "Canny"
-description = "Balance monthly income and expenses, track loans and plan savings. Canny keeps your records in this browser."
+slug = "ledger"
+title = "Ledger"
+description = "Balance monthly income and expenses, track loans and plan savings. Ledger keeps your records in this browser."
 
 [[params.apps]]
 slug = "tempo"
