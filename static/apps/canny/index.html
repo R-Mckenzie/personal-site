@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Canny — Personal finances</title>
+    <meta
+      name="description"
+      content="Track monthly income, spending, budgets, mortgage payments and savings privately in your browser."
+    />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="../">← Apps</a
+        ><button data-action="backup">Data &amp; backups</button>
+      </header>
+      <div class="row">
+        <h1 class="masthead">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M27 13V9H6a3 3 0 0 1 0-6h18v6M3 6v19a3 3 0 0 0 3 3h21v-7"
+            />
+            <rect x="17" y="13" width="13" height="8" rx="3" />
+            <circle cx="22" cy="17" r="1" /></svg
+          >Canny
+        </h1>
+        <button class="primary" data-action="entry">+ Add entry</button>
+      </div>
+      <nav aria-label="Finances"></nav>
+      <main></main>
+      <footer>
+        Saved in this browser only. Clearing site data removes your records.
+        <button class="link" data-action="backup">Back up data</button>
+      </footer>
+    </div>
+    <dialog aria-labelledby="title"><form></form></dialog>
+  </body>
+</html>

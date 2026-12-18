@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#122320"/>
-  <text x="6" y="51" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="56" fill="#F6F4E9">R</text>
-  <circle cx="51" cy="47" r="5" fill="#FF976C"/>
+  <title>RM.</title>
+  <rect width="64" height="64" rx="12" fill="#050920"/>
+  <g fill="#fff9ee">
+    <path fill-rule="evenodd" d="M4 48V16h10c7 0 11 4 11 10 0 4-2 7-6 9l8 13h-8l-7-12h-1v12Zm7-18h3c3 0 4-1 4-4s-1-4-4-4h-3Z"/>
+    <path d="M28 48V16h7l5 14 5-14h7v32h-6V29l-4 11h-4l-4-11v19Z"/>
+  </g>
+  <circle cx="58" cy="44" r="4" fill="#ffad69"/>
 </svg>
