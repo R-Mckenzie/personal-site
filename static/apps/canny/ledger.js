@@ -23,6 +23,15 @@ export function shift(month, n) {
   d.setUTCMonth(d.getUTCMonth() + n);
   return d.toISOString().slice(0, 7);
 }
+export function planTotals(plan) {
+  let income = 0;
+  let expenses = 0;
+  for (const line of plan) {
+    if (line.kind === "Income") income += line.amount;
+    else expenses += line.amount;
+  }
+  return { income, expenses, net: income - expenses };
+}
 export function totals(entries, month) {
   const result = {
     Income: 0,
@@ -124,6 +133,17 @@ export function validate(data) {
     data.version === 1 &&
       [data.entries, data.items, data.limits].every(Array.isArray),
   );
+  if (data.plan !== undefined) {
+    check(Array.isArray(data.plan));
+    for (const line of data.plan)
+      check(
+        unique(line.id) &&
+          name(line.name) &&
+          ["Income", "Expense"].includes(line.kind) &&
+          money(line.amount) &&
+          line.amount > 0,
+      );
+  }
   for (const i of data.items) {
     check(
       unique(i.id) &&

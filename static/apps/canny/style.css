@@ -40,6 +40,35 @@ header button {
 nav [aria-current] {
   border-color: currentColor;
 }
+.summary {
+  margin-top: 24px;
+  border-color: var(--accent);
+}
+.summary p {
+  margin: 8px 0 0;
+}
+.plan-total {
+  display: block;
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.summary .plan-total {
+  color: var(--accent);
+}
+.track {
+  margin: 8px 0 16px;
+  background: var(--panel2);
+  border-radius: 6px;
+}
+.track div {
+  height: 10px;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.plan section:last-child .track div {
+  background: var(--muted);
+}
 .period {
   justify-content: center;
   margin: 24px 0;

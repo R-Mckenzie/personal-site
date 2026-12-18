@@ -3,6 +3,7 @@ import {
   categories,
   shift,
   totals,
+  planTotals,
   balance,
   pending,
   budgets,
@@ -14,10 +15,10 @@ const dialog = $("dialog"),
 const key = "canny.v1";
 const today = () => new Date().toLocaleDateString("sv-SE");
 let month = today().slice(0, 7),
-  tab = "Overview",
+  tab = "Monthly plan",
   snapshot,
   data;
-const tabs = ["Overview", "Transactions", "Budgets", "Loans", "Savings"];
+const tabs = ["Monthly plan", "Overview", "Transactions", "Budgets", "Loans", "Savings"];
 const esc = (v) =>
   String(v ?? "")
     .replaceAll("&", "&amp;")
@@ -45,6 +46,7 @@ const sorted = () =>
 const findItem = (id) => data.items.find((i) => i.id === id);
 function save(next) {
   validate(next);
+  next.plan ??= [];
   if (localStorage.getItem(key) !== snapshot)
     throw Error("Data changed in another tab. Reload before editing.");
   const json = JSON.stringify(next);
@@ -63,6 +65,27 @@ function list(entries) {
       )
       .join("") || "<p>No entries yet.</p>"
   );
+}
+function monthlyPlan() {
+  const { income, expenses, net } = planTotals(data.plan);
+  const peak = Math.max(1, income, expenses);
+  function column(kind, title, total, hint) {
+    const lines = data.plan.filter((line) => line.kind === kind);
+    return `<section>
+      ${heading(title, btn("+ Add " + kind.toLowerCase(), "plan", kind, "primary"))}
+      <strong class="plan-total">${cash(total)}</strong>
+      <div class="track"><div style="width:${(100 * total) / peak}%"></div></div>
+      ${lines.map((line) => `<div class="item">${row(esc(line.name), cash(line.amount) + btn("Edit", "plan", line.id))}</div>`).join("") || `<p>${hint}</p>`}
+    </section>`;
+  }
+  return `<section class="summary">
+    ${row(`<h2>${net < 0 ? "Monthly shortfall" : net > 0 ? "Left each month" : "Monthly balance"}</h2>`, `<strong class="plan-total ${net < 0 ? "bad" : ""}">${cash(net)}</strong>`)}
+    <p>Enter typical monthly amounts. Your plan is separate from recorded transactions.</p>
+  </section>
+  <div class="pair plan">
+    ${column("Income", "Income", income, "Add take-home pay or other income.")}
+    ${column("Expense", "Expenses", expenses, "Add rent, bills, groceries or loan payments.")}
+  </div>`;
 }
 function chart() {
   const series = Array.from({ length: 12 }, (_, j) => {
@@ -121,9 +144,14 @@ function render() {
   const main = $("main");
   const lastBackup = localStorage.getItem("canny.lastBackup");
   $("header button").textContent =
-    data.entries.length && (!lastBackup || lastBackup < today().slice(0, 7))
+    (data.entries.length || data.plan.length) && (!lastBackup || lastBackup < today().slice(0, 7))
       ? "Data & backups · Due"
       : "Data & backups";
+  $(".masthead + button").hidden = tab === "Monthly plan";
+  if (tab === "Monthly plan") {
+    main.innerHTML = monthlyPlan();
+    return;
+  }
   if (["Savings", "Loans"].includes(tab)) {
     main.innerHTML = portfolio(tab === "Savings");
     return;
@@ -207,6 +235,24 @@ function update(collection, id, record) {
     );
   else next[collection].push({ ...record, id: crypto.randomUUID() });
   save(next);
+}
+function planForm(id) {
+  const line = data.plan.find((item) => item.id === id);
+  const kind = line?.kind ?? id;
+  openForm(
+    (line ? "Edit " : "Add ") + kind.toLowerCase(),
+    field("Description", "name", line?.name) +
+      money("Monthly amount", "amount", line?.amount, true),
+    (f) => {
+      if (!f.name.trim()) throw Error("Enter a description.");
+      update("plan", line?.id, {
+        kind,
+        name: f.name.trim(),
+        amount: pennies(f.amount),
+      });
+    },
+    line ? () => update("plan", line.id) : null,
+  );
 }
 function entry(e = {}) {
   openForm(
@@ -461,6 +507,8 @@ document.addEventListener("click", (event) => {
     case "prev":
       month = shift(month, action === "next" ? 1 : -1);
       break;
+    case "plan":
+      return planForm(id);
     case "entry":
       return entry(data.entries.find((e) => e.id === id));
     case "review":
@@ -493,6 +541,7 @@ try {
       ? { version: 1, entries: [], items: [], limits: [] }
       : JSON.parse(snapshot);
   validate(data);
+  data.plan ??= [];
   render();
 } catch {
   $("main").textContent =

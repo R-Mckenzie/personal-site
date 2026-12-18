@@ -6,7 +6,7 @@ aliases = ["/projects/"]
 [[params.apps]]
 slug = "canny"
 title = "Canny"
-description = "Track monthly spending, budgets, loans and savings. Canny keeps your records in this browser."
+description = "Balance monthly income and expenses, track loans and plan savings. Canny keeps your records in this browser."
 
 [[params.apps]]
 slug = "tempo"

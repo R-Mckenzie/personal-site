@@ -4,6 +4,7 @@ import {
   balance,
   budgets,
   pending,
+  planTotals,
   totals,
   validate,
 } from "../static/apps/canny/ledger.js";
@@ -49,4 +50,26 @@ test("Limits carry forward, spending resets, stopping a limit preserves history"
 });
 test("Reject incomplete backup records", () => {
   assert.throws(() => validate({ version: 1, entries, limits: [], items: [] }));
+});
+
+test("An undated plan balances income and expenses to the penny", () => {
+  const plan = [
+    { kind: "Income", amount: 10000 },
+    { kind: "Income", amount: 1001 },
+    { kind: "Expense", amount: 10000 },
+  ];
+  assert.deepEqual(planTotals(plan), { income: 11001, expenses: 10000, net: 1001 });
+  plan.push({ kind: "Expense", amount: 1001 });
+  assert.equal(planTotals(plan).net, 0);
+  plan.pop();
+  plan.shift();
+  assert.equal(planTotals(plan).net, -8999);
+});
+test("Accept old backups and validate plan items on restore", () => {
+  const data = { version: 1, entries: [], limits: [], items: [] };
+  validate(data);
+  const line = { id: crypto.randomUUID(), kind: "Income", name: "Pay", amount: 120000 };
+  validate({ ...data, plan: [line] });
+  for (const change of [{ kind: "Deposit" }, { amount: -1 }, { name: " " }])
+    assert.throws(() => validate({ ...data, plan: [{ ...line, ...change }] }));
 });
