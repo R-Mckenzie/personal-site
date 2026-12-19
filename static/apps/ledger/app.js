@@ -16,10 +16,10 @@ const key = "ledger.v1";
 const legacyKey = "canny.v1";
 const today = () => new Date().toLocaleDateString("sv-SE");
 let month = today().slice(0, 7),
-  tab = "Monthly plan",
+  tab = "Plan",
   snapshot,
   data;
-const tabs = ["Monthly plan", "Overview", "Transactions", "Budgets", "Loans", "Savings"];
+const tabs = ["Plan", "Overview", "Transactions", "Accounts"];
 const esc = (v) =>
   String(v ?? "")
     .replaceAll("&", "&amp;")
@@ -111,11 +111,11 @@ function budgetPanel() {
       .join("") || "<p>Set a category limit to see how much you have left.</p>"
   }</section>`;
 }
-function portfolio(saving) {
+function accountGroup(saving) {
   const items = data.items.filter((i) => (i.type === "Savings") === saving);
   const total = items.reduce((sum, i) => sum + balance(data, i), 0);
   return (
-    `<section>${heading(saving ? "Savings" : "Loans", btn(saving ? "+ New pot" : "+ New loan", "item"))}<p>Current ${saving ? "savings" : "debt"} · ${cash(total)}</p></section>` +
+    `<section>${heading(`${saving ? "Savings" : "Loans"} · ${cash(total)}`, btn(saving ? "+ New pot" : "+ New loan", "item", saving ? "Savings" : "Loans"))}` +
     items
       .map((i) => {
         const value = balance(data, i);
@@ -130,9 +130,11 @@ function portfolio(saving) {
  <div class="actions">${saving ? btn("Withdraw", "Withdrawal", i.id) : ""}${btn(saving ? "+ Deposit" : "+ Payment", saving ? "Deposit" : "Repayment", i.id, "primary")}</div>
  <details class="item"><summary>History</summary>${list(sorted().filter((e) => e.link === i.id))}</details></article>`;
       })
-      .join("")
+      .join("") +
+    `</section>`
   );
 }
+const accounts = () => accountGroup(false) + accountGroup(true);
 function render() {
   $("nav").innerHTML = tabs
     .map((t) =>
@@ -150,13 +152,13 @@ function render() {
     (data.entries.length || data.plan.length) && (!lastBackup || lastBackup < today().slice(0, 7))
       ? "Data & backups · Due"
       : "Data & backups";
-  $(".masthead + button").hidden = tab === "Monthly plan";
-  if (tab === "Monthly plan") {
+  $(".masthead + button").hidden = tab === "Plan";
+  if (tab === "Plan") {
     main.innerHTML = monthlyPlan();
     return;
   }
-  if (["Savings", "Loans"].includes(tab)) {
-    main.innerHTML = portfolio(tab === "Savings");
+  if (tab === "Accounts") {
+    main.innerHTML = accounts();
     return;
   }
   const t = totals(data.entries, month);
@@ -174,13 +176,11 @@ function render() {
   const overview = `<div class="pair"><section><h2>Monthly activity</h2>${row("Expenses", cash(t.Expense))}${row("Loan payments", cash(t.Repayment))}${row("Net saved", cash(t.saved))}</section><section><h2>Current balances</h2>${row("Savings", cash(sum(true)))}${row("Debt", cash(sum(false)))}</section></div>${chart()}${budgetPanel()}<section>${heading("Recent entries", btn("View all", "tab", "Transactions"))}${list(entries.slice(0, 5))}</section>`;
   main.innerHTML =
     period +
-    (tab === "Budgets"
-      ? budgetPanel()
-      : stats +
-        upcoming +
-        (tab === "Overview"
-          ? overview
-          : `<section><h2>Transactions</h2>${list(entries)}</section>`));
+    stats +
+    upcoming +
+    (tab === "Overview"
+      ? overview
+      : `<section><h2>Transactions</h2>${list(entries)}</section>`);
 }
 
 function field(title, name, value = "", type = "text", attrs = "required") {
@@ -331,8 +331,7 @@ function entry(e = {}) {
   };
   kind.onchange();
 }
-function itemForm(i = {}) {
-  const saving = tab === "Savings";
+function itemForm(i = {}, saving = i.type === "Savings") {
   const linked = data.entries.filter((e) => e.link === i.id);
   const delta = i.id ? balance(data, i) - i.opening : 0;
   openForm(
@@ -517,7 +516,9 @@ document.addEventListener("click", (event) => {
     case "review":
       return entry(pending(data.entries, month).find((e) => e.source === id));
     case "item":
-      return itemForm(findItem(id));
+      return id === "Savings" || id === "Loans"
+        ? itemForm({}, id === "Savings")
+        : itemForm(findItem(id));
     case "limit":
       return limitForm(id);
     case "Withdrawal":
