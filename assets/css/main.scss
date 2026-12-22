@@ -95,6 +95,27 @@ body:not(.home) main { max-width: 56%; padding-bottom: var(--section); }
 .work-item { padding-block: 24px; border-bottom: 1px solid var(--rule); }
 .work-item h2 { margin: 0; }
 .project-summary { max-width: 62ch; }
+.app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.app-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+.app-card h2 { margin: 0; font-size: 1.5rem; }
+.app-card h2 a { color: var(--ink); text-decoration: none; }
+.app-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.app-card:focus-within { outline: 3px solid var(--mark); outline-offset: 4px; }
+.app-card h2 a:focus-visible { outline: none; }
+.app-card .project-summary { margin: 0; max-width: none; color: var(--muted); font-size: .9375rem; flex: 1; }
+.app-card-status { margin: 0; }
+.app-card .post-meta { margin: 0; }
+.app-card-action { display: inline-flex; gap: 8px; align-items: center; color: var(--link); font-size: .9375rem; font-weight: 650; }
+.app-card-action span { line-height: 1; }
+@media (hover: hover) {
+  .app-card:hover { border-color: var(--link); }
+  .app-card:hover h2 a { color: var(--link); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-card { transition: border-color .2s; }
+  .app-card-action span { display: inline-block; transition: transform .2s; }
+  .app-card:hover .app-card-action span { transform: translateX(4px); }
+}
 @media (max-width: 760px) {
   .site-header { min-height: 74px; }
   .monogram { font-size: 1.6rem; }

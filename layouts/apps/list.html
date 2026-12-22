@@ -1,15 +1,24 @@
 {{ define "main" }}
 <section class="archive">
     <h1>{{ .Title }}</h1>
-    {{ range .Params.apps }}
-        <article class="work-item">
-            <div class="section-bar">
-                <h2>{{ .title }}</h2>
-            </div>
+    <ul class="app-grid">
+        {{ range .Params.apps }}
+        <li class="app-card">
+            <h2><a href="{{ $.RelPermalink }}{{ .slug }}/">{{ .title }}</a></h2>
             <p class="project-summary">{{ .description }}</p>
-            <a class="cta" href="{{ $.RelPermalink }}{{ .slug }}/">Launch {{ .title }} <span aria-hidden="true">→</span></a>
-        </article>
-    {{ end }}
-    {{ range .RegularPages.ByDate.Reverse }}{{ partial "project.html" . }}{{ end }}
+            <span class="app-card-action">Launch <span aria-hidden="true">→</span></span>
+        </li>
+        {{ end }}
+        {{ range .RegularPages.ByDate.Reverse }}
+        {{ $app := . }}
+        <li class="app-card">
+            {{ with .Params.status }}<p class="app-card-status">{{ partial "status.html" $app }}</p>{{ end }}
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p class="project-summary">{{ .Description }}</p>
+            {{ with .Params.technologies }}<p class="post-meta">{{ delimit . " · " }}</p>{{ end }}
+            <span class="app-card-action">Read case study <span aria-hidden="true">→</span></span>
+        </li>
+        {{ end }}
+    </ul>
 </section>
 {{ end }}
