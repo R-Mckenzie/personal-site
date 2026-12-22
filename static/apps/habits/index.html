@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Habits — Daily check-ins &amp; streaks</title>
+    <meta
+      name="description"
+      content="Track daily habits with check-ins, current and best streaks, a 12-week heatmap and private in-browser storage."
+    />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="../">← Apps</a>
+        <button type="button" data-action="backup">Data &amp; backups</button>
+      </header>
+      <div class="row masthead-row">
+        <h1 class="masthead">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="6" width="26" height="23" rx="4" />
+            <path d="M3 12h26M10 3v6M22 3v6" />
+            <path d="M10.5 20.5l4 4 7.5-8" />
+          </svg>
+          Habits
+        </h1>
+        <button type="button" class="primary" id="new-habit" data-action="new">
+          + New habit
+        </button>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      <p id="warning" class="warning" role="alert" hidden></p>
+      <main></main>
+      <footer>
+        <p>
+          Saved in this browser only. Clearing site data removes your habits and
+          check-ins.
+        </p>
+        <button type="button" class="link" data-action="backup">
+          Back up or restore data
+        </button>
+      </footer>
+    </div>
+
+    <dialog id="habit-dialog" aria-labelledby="habit-title">
+      <form id="habit-form" novalidate>
+        <h2 id="habit-title">New habit</h2>
+        <label class="field" for="habit-name">
+          Habit name
+          <input
+            id="habit-name"
+            name="name"
+            type="text"
+            maxlength="100"
+            required
+            autocomplete="off"
+            placeholder="e.g. Walk 20 minutes"
+          />
+        </label>
+        <p id="habit-error" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button
+            type="button"
+            id="habit-delete"
+            class="danger push-left"
+            hidden
+          >
+            Delete permanently
+          </button>
+          <button type="button" id="habit-cancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete habit permanently?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button type="button" id="confirm-cancel">Cancel</button>
+        <button type="button" id="confirm-delete" class="danger">
+          Delete permanently
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="backup-dialog" aria-labelledby="backup-title">
+      <h2 id="backup-title">Data &amp; backups</h2>
+      <p>
+        Habits and check-ins stay in this browser. Backup files are unencrypted
+        JSON; keep them somewhere private.
+      </p>
+      <div class="backup-actions">
+        <button type="button" class="primary" id="download-backup">
+          Download JSON backup
+        </button>
+      </div>
+      <label class="file-label" for="restore-file">
+        Restore from JSON backup
+        <input
+          id="restore-file"
+          type="file"
+          accept=".json,application/json"
+        />
+      </label>
+      <p class="hint">
+        The backup is checked before anything changes. Restoring replaces all
+        current habits and check-ins.
+      </p>
+      <p id="backup-status" class="hint" role="status" aria-live="polite"></p>
+      <p id="backup-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="backup-close">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>
