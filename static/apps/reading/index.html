@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Reading Log — Personal book tracker</title>
+    <meta
+      name="description"
+      content="Track books you want to read, are reading or have finished, with ratings, dates, takeaways and JSON backups stored in your browser."
+    />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="../">← Apps</a>
+        <div class="header-actions">
+          <button type="button" class="ghost" data-action="backup">
+            Backups
+          </button>
+          <button
+            type="button"
+            class="primary"
+            id="add-book"
+            data-action="add"
+          >
+            + Add book
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <h1 class="masthead">
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 9c-3.2-2-7.5-2.5-12-1.5v17c4.5-1 8.8-.5 12 1.5 3.2-2 7.5-2.5 12-1.5v-17c-4.5-1-8.8-.5-12 1.5Z"
+          />
+          <path d="M16 9v18M21 13v6l2-1.4 2 1.4v-7" />
+        </svg>
+        Reading Log
+      </h1>
+
+      <div class="stats" aria-label="Reading overview">
+        <div class="stat">
+          <span>Reading now</span>
+          <strong id="stat-reading">0</strong>
+        </div>
+        <div class="stat">
+          <span>Finished this year</span>
+          <strong id="stat-finished">0</strong>
+        </div>
+        <div class="stat">
+          <span>Want to read</span>
+          <strong id="stat-want">0</strong>
+        </div>
+      </div>
+
+      <p id="status" class="notice" role="status" aria-live="polite"></p>
+
+      <section class="books" aria-labelledby="books-heading">
+        <div class="toolbar">
+          <h2 id="books-heading">Your books</h2>
+          <div
+            id="filters"
+            class="filters"
+            role="group"
+            aria-label="Filter books"
+          ></div>
+        </div>
+        <div id="book-list" class="book-list"></div>
+      </section>
+      </main>
+
+      <footer>
+        <p>
+          Saved in this browser only. Clearing site data removes your books.
+        </p>
+        <button type="button" class="link" data-action="backup">
+          Back up or restore
+        </button>
+      </footer>
+    </div>
+
+    <dialog id="book-dialog" aria-labelledby="book-dialog-title">
+      <form id="book-form" novalidate>
+        <h2 id="book-dialog-title">Add book</h2>
+        <p id="book-form-error" class="error" role="alert"></p>
+
+        <label class="field" for="book-title">
+          Title
+          <input
+            id="book-title"
+            name="title"
+            type="text"
+            maxlength="200"
+            autocomplete="off"
+            required
+          />
+        </label>
+
+        <label class="field" for="book-author">
+          Author
+          <input
+            id="book-author"
+            name="author"
+            type="text"
+            maxlength="200"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="field-row">
+          <label class="field" for="book-status">
+            Status
+            <select id="book-status" name="status">
+              <option value="want">Want to read</option>
+              <option value="reading">Reading</option>
+              <option value="finished">Finished</option>
+              <option value="abandoned">Abandoned</option>
+            </select>
+          </label>
+          <label class="field" for="book-rating">
+            Rating
+            <select id="book-rating" name="rating">
+              <option value="0">Unrated</option>
+              <option value="1">1 star</option>
+              <option value="2">2 stars</option>
+              <option value="3">3 stars</option>
+              <option value="4">4 stars</option>
+              <option value="5">5 stars</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="book-started">
+            Started
+            <input id="book-started" name="startedOn" type="date" />
+          </label>
+          <label class="field" for="book-finished">
+            Finished
+            <input id="book-finished" name="finishedOn" type="date" />
+          </label>
+        </div>
+
+        <label class="field" for="book-takeaway">
+          Takeaway
+          <textarea
+            id="book-takeaway"
+            name="takeaway"
+            rows="3"
+            maxlength="4000"
+            placeholder="A note, quote or what stayed with you"
+          ></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" data-action="close-book">Cancel</button>
+          <button type="submit" class="primary">Save book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <form id="confirm-form">
+        <h2 id="confirm-title">Delete book?</h2>
+        <p id="confirm-message" class="confirm-message"></p>
+        <div class="dialog-actions">
+          <button type="button" data-action="confirm-cancel">Cancel</button>
+          <button type="submit" id="confirm-submit" class="danger">
+            Delete book
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="backup-dialog" aria-labelledby="backup-title">
+      <h2 id="backup-title">Back up &amp; restore</h2>
+      <p>
+        Books stay in this browser only. Backup files are plain JSON — keep them
+        private.
+      </p>
+      <div class="backup-actions">
+        <button
+          type="button"
+          class="primary"
+          id="download-backup"
+          data-action="download-backup"
+        >
+          Download JSON backup
+        </button>
+        <label class="file-field" for="import-file">
+          Restore from JSON backup
+          <input id="import-file" type="file" accept=".json,application/json" />
+        </label>
+      </div>
+      <p id="backup-status" class="notice" role="status" aria-live="polite"></p>
+      <p id="backup-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" data-action="close-backup">Close</button>
+      </div>
+    </dialog>
+
+    <noscript>Enable JavaScript to use your Reading Log.</noscript>
+  </body>
+</html>

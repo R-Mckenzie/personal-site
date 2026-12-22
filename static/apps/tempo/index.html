@@ -32,12 +32,12 @@ button.danger{color:var(--danger)}
 .task-title h3{font-size:17px;line-height:1.45;word-break:break-word;margin:0;font-weight:650}
 .complete .task-title h3,.sub.done .sub-name{text-decoration:line-through;color:var(--muted)}
 .deadline{font-size:12px;color:var(--muted);margin-top:5px}
-.timer{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.timer{font-family:var(--mono);font-size:18px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
 .timer.soon{color:var(--warn)}
 .timer.overdue{color:var(--danger)}
 .timer.done,.timer.none{color:var(--muted)}
-.countdown{text-align:right;min-width:120px;margin-top:2px}
-.countdown small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.countdown{text-align:right;min-width:150px;margin-top:2px}
+.countdown small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
 .task-actions{display:flex;align-items:center;gap:2px}
 .task-body{margin-left:31px;margin-top:15px}
 .progress{display:flex;gap:10px;align-items:center;margin-bottom:13px}
@@ -48,7 +48,7 @@ button.danger{color:var(--danger)}
 .sub{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:10px 0;min-width:0}
 .sub .check{width:16px;height:16px;margin:0}
 .sub-name{font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}
-.sub .timer{font-size:11px}
+.sub .timer{font-size:14px}
 .sub-clock{text-align:right}
 .sub-clock small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
 .sub .deadline{display:block;margin-top:3px;font-size:11px}
@@ -64,6 +64,36 @@ button.danger{color:var(--danger)}
 .notice:empty{display:none}
 button.icon-btn{font-size:17px;line-height:1;padding:7px;min-width:32px;min-height:32px}
 .due-meta{font-size:11px;color:var(--muted)}
+.spotlight{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:linear-gradient(135deg,var(--panel2),var(--panel));padding:22px 24px;margin-bottom:24px}
+.spotlight[data-state=soon]{border-left-color:var(--warn)}
+.spotlight[data-state=overdue]{border-left-color:var(--danger)}
+.spotlight-main{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.spotlight-info{flex:1;min-width:min(100%,220px)}
+.spotlight-kicker{display:block;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.spotlight[data-state=soon] .spotlight-kicker{color:var(--warn)}
+.spotlight[data-state=overdue] .spotlight-kicker{color:var(--danger)}
+.spotlight-info h2{margin:6px 0 4px;font-size:clamp(20px,3vw,28px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.spotlight-due{margin:0;font-size:13px;color:var(--muted)}
+.spotlight-clock{flex:none;text-align:right}
+.spotlight-timer{font-family:var(--mono);font-size:clamp(38px,8vw,64px);font-weight:650;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.spotlight-timer.soon{color:var(--warn)}
+.spotlight-timer.overdue{color:var(--danger)}
+.spotlight-clock small{display:block;margin-top:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spotlight-bar-row{display:flex;align-items:center;gap:12px;margin-top:18px}
+.spotlight-bar{flex:1;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.spotlight-bar span{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .35s linear}
+.spotlight[data-state=soon] .spotlight-bar span{background:var(--warn)}
+.spotlight[data-state=overdue] .spotlight-bar span{background:var(--danger)}
+.spotlight-bar-row small{font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:600px){.timer{font-size:17px}
+.sub .timer{font-size:13px}
+.spotlight{padding:16px 15px;margin-bottom:20px}
+.spotlight-main{gap:12px}
+.spotlight-clock{text-align:left}
+.spotlight-timer{font-size:clamp(40px,13vw,56px)}
+.spotlight-bar-row{flex-direction:column;align-items:stretch;gap:6px}
+.spotlight-bar-row small{white-space:normal}
+}
 @media(max-width:600px){.stats{gap:7px;margin-bottom:25px}
 .stat{padding:12px 9px;display:flex;flex-direction:column;justify-content:space-between}
 .stat strong{font-size:24px}
@@ -90,6 +120,23 @@ button.icon-btn{font-size:17px;line-height:1;padding:7px;min-width:32px;min-heig
 <main class="wrap">
 <header><a href="../">← Apps</a><button class="primary" id="new-task">+ New task</button></header>
 <h1 class="masthead"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><path d="M16 7v9l6 4M3 16h3m20 0h3M16 26v3"/></svg>Tempo</h1>
+<section class="spotlight" id="spotlight" aria-label="Task with the closest deadline" hidden>
+<div class="spotlight-main">
+<div class="spotlight-info">
+<span class="spotlight-kicker">Next deadline</span>
+<h2 id="spotlight-title"></h2>
+<p class="spotlight-due" id="spotlight-due"></p>
+</div>
+<div class="spotlight-clock">
+<div class="timer spotlight-timer" id="spotlight-timer">0</div>
+<small id="spotlight-label">Time remaining</small>
+</div>
+</div>
+<div class="spotlight-bar-row">
+<div class="bar spotlight-bar" id="spotlight-bar" role="progressbar" aria-label="Time remaining before deadline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="spotlight-fill"></span></div>
+<small id="spotlight-bar-label"></small>
+</div>
+</section>
 <div class="stats" aria-label="Task overview"><div class="stat"><span>Open tasks</span><strong id="open-count">0</strong></div><div class="stat"><span>Due in 24 hours</span><strong id="soon-count">0</strong></div><div class="stat overdue"><span>Overdue</span><strong id="overdue-count">0</strong></div></div>
 <p class="notice" id="notice" role="status"></p>
 <section aria-label="Tasks"><div class="toolbar"><h2>Your tasks</h2><div class="filters" role="group" aria-label="Filter tasks"><button data-filter="open" aria-pressed="true">Open</button><button data-filter="all" aria-pressed="false">All</button><button data-filter="done" aria-pressed="false">Completed</button></div></div><div id="task-list" class="task-list"></div></section>
@@ -103,9 +150,10 @@ button.icon-btn{font-size:17px;line-height:1;padding:7px;min-width:32px;min-heig
 const KEY='tempo.tasks.v1';
 const $=s=>document.querySelector(s);
 const list=$('#task-list'),editor=$('#editor'),form=$('#editor-form'),confirmDialog=$('#confirm');
+const spotlight=$('#spotlight'),spTitle=$('#spotlight-title'),spDue=$('#spotlight-due'),spTimer=$('#spotlight-timer'),spLabel=$('#spotlight-label'),spBar=$('#spotlight-bar'),spFill=$('#spotlight-fill'),spBarLabel=$('#spotlight-bar-label');
 let tasks=[],filter='open',editing=null,pendingDelete=null;
 function notice(message,ok=false){const n=$('#notice');n.textContent=message;n.classList.toggle('saved',ok);}
-function normalize(data){if(!Array.isArray(data))throw Error('Expected a list of tasks.');const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));const entry=(t,sub=false)=>{if(!t||typeof t.id!=='string'||typeof t.title!=='string'||!t.title.trim()||typeof t.done!=='boolean'||(!validDate(t.due)&&!(sub&&t.due==null)))throw Error('Invalid task or deadline.');return {id:t.id,title:t.title,due:t.due??null,done:t.done};};return data.map(t=>{const task=entry(t);if(!Array.isArray(t.subs))throw Error('Invalid subtasks.');return {...task,subs:t.subs.map(s=>entry(s,true))};});}
+function normalize(data){if(!Array.isArray(data))throw Error('Expected a list of tasks.');const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));const entry=(t,sub=false)=>{if(!t||typeof t.id!=='string'||typeof t.title!=='string'||!t.title.trim()||typeof t.done!=='boolean'||(!validDate(t.due)&&!(sub&&t.due==null)))throw Error('Invalid task or deadline.');const created=!sub&&validDate(t.created)?t.created:new Date().toISOString();return sub?{id:t.id,title:t.title,due:t.due??null,done:t.done}:{id:t.id,title:t.title,created,due:t.due??null,done:t.done};};return data.map(t=>{const task=entry(t);if(!Array.isArray(t.subs))throw Error('Invalid subtasks.');return {...task,subs:t.subs.map(s=>entry(s,true))};});}
 try {const saved=localStorage.getItem(KEY);if(saved!==null)tasks=normalize(JSON.parse(saved));localStorage.setItem(KEY+'.probe','1');localStorage.removeItem(KEY+'.probe');}catch(e){notice('Browser storage could not be accessed or read. Open this app in a regular browser and use Export backup to keep a copy of your tasks.');}
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 const dateLabel=v=>v?new Date(v).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';
@@ -116,9 +164,10 @@ function button(label,cls,fn,accessible){const b=el('button',cls,label);b.type='
 function checkbox(checked,label,fn){const c=el('input','check');c.type='checkbox';c.checked=checked;c.setAttribute('aria-label',label);c.addEventListener('change',()=>fn(c.checked));return c;}
 function state(due,done,now=Date.now()){if(done)return {cls:'done',text:'Completed',label:'Status'};if(!due)return {cls:'none',text:'No deadline',label:'Status'};const delta=new Date(due).getTime()-now;const overdue=delta<=0;let s=Math.floor(Math.abs(delta)/1000);const days=Math.floor(s/86400);s%=86400;const hours=Math.floor(s/3600);s%=3600;const mins=Math.floor(s/60);const secs=s%60;const pad=n=>String(n).padStart(2,'0');const text=(days?days+'d ':'')+pad(hours)+':'+pad(mins)+':'+pad(secs);return {cls:overdue?'overdue':delta<=86400000?'soon':'normal',text,label:overdue?'Overdue by':'Time remaining'};}
 function timer(due,done,sub=false){const w=el('div',sub?'sub-clock':'countdown');const t=el('div','timer');t.dataset.clock='1';t.dataset.due=due||'';t.dataset.done=String(done);w.append(t);const label=el('small','','');label.dataset.clockLabel='1';w.append(label);return w;}
-function updateClocks(){const now=Date.now();document.querySelectorAll('[data-clock]').forEach(n=>{const s=state(n.dataset.due,n.dataset.done==='true',now);n.className='timer '+s.cls;n.textContent=s.text;n.title=s.label+': '+s.text;const label=n.parentNode.querySelector('[data-clock-label]');if(label)label.textContent=s.label;const card=n.closest('.task');if(card&&n.parentNode.classList.contains('countdown')){card.classList.toggle('overdue',s.cls==='overdue');card.classList.toggle('soon',s.cls==='soon');}});const open=tasks.filter(t=>!t.done);$('#open-count').textContent=open.length;$('#soon-count').textContent=open.filter(t=>{const d=new Date(t.due)-now;return d>0&&d<=86400000}).length;$('#overdue-count').textContent=open.filter(t=>new Date(t.due)-now<=0).length;}
+function updateSpotlight(now=Date.now()){const next=tasks.filter(t=>!t.done&&t.due).sort((a,b)=>new Date(a.due)-new Date(b.due))[0];if(!next){spotlight.hidden=true;return;}spotlight.hidden=false;const s=state(next.due,false,now);spTitle.textContent=next.title;spDue.textContent='Due '+dateLabel(next.due);spTimer.textContent=s.text;spTimer.className='timer spotlight-timer '+s.cls;spTimer.title=s.label+': '+s.text;spLabel.textContent=s.label;spotlight.dataset.state=s.cls;const due=Date.parse(next.due);const created=Date.parse(next.created);const start=Number.isFinite(created)&&created<due?created:due-86400000;const total=Math.max(1,due-start);const remaining=Math.max(0,Math.min(1,(due-now)/total));const pct=Math.round(remaining*100);spFill.style.width=(remaining*100)+'%';spBar.setAttribute('aria-valuenow',String(pct));spBar.setAttribute('aria-valuetext',s.label+': '+s.text);spBarLabel.textContent=s.cls==='overdue'?'Deadline passed':pct+'% of time remaining';}
+function updateClocks(){const now=Date.now();document.querySelectorAll('[data-clock]').forEach(n=>{const s=state(n.dataset.due,n.dataset.done==='true',now);n.className='timer '+s.cls;n.textContent=s.text;n.title=s.label+': '+s.text;const label=n.parentNode.querySelector('[data-clock-label]');if(label)label.textContent=s.label;const card=n.closest('.task');if(card&&n.parentNode.classList.contains('countdown')){card.classList.toggle('overdue',s.cls==='overdue');card.classList.toggle('soon',s.cls==='soon');}});const open=tasks.filter(t=>!t.done);$('#open-count').textContent=open.length;$('#soon-count').textContent=open.filter(t=>{const d=new Date(t.due)-now;return d>0&&d<=86400000}).length;$('#overdue-count').textContent=open.filter(t=>new Date(t.due)-now<=0).length;updateSpotlight(now);}
 function openEditor(task=null,sub=null,addSub=false){editing={task,sub,addSub};$('#name').setCustomValidity('');$('#due').setCustomValidity('');$('#editor-title').textContent=addSub?'New subtask':sub?'Edit subtask':task?'Edit task':'New task';const isSub=!!sub||addSub;$('#name').value=addSub?'':(sub||task)?.title||'';$('#due').required=!isSub;$('#due-label').textContent=isSub?'Deadline (optional)':'Deadline';$('#due').value=addSub?'':(sub||task)?.due?localInput((sub||task).due):isSub?'':localInput(Date.now()+86400000);$('#editor-hint').textContent=isSub?'Subtasks can have their own deadline, or use the parent task as their time limit.':'Choose a date and time to start the countdown.';editor.showModal();$('#name').focus();}
-function commitEditor(){if(!editing)return;const name=$('#name'),deadline=$('#due');const title=name.value.trim();name.setCustomValidity(title?'':'Enter a task title.');if(!name.reportValidity()||!deadline.reportValidity())return;const date=deadline.value?new Date(deadline.value):null;if(date&&!Number.isFinite(date.getTime())){deadline.setCustomValidity('Choose a valid deadline.');deadline.reportValidity();return;}const due=date?date.toISOString():null;const {task,sub,addSub}=editing;if(addSub){task.subs.push({id:id(),title,due,done:false});task.done=false;}else if(sub){Object.assign(sub,{title,due});}else if(task){Object.assign(task,{title,due});}else{tasks.push({id:id(),title,due,done:false,subs:[]});}if(filter==='done'&&(!task||!task.done))setFilter('open',false);save();editor.close();editing=null;}
+function commitEditor(){if(!editing)return;const name=$('#name'),deadline=$('#due');const title=name.value.trim();name.setCustomValidity(title?'':'Enter a task title.');if(!name.reportValidity()||!deadline.reportValidity())return;const date=deadline.value?new Date(deadline.value):null;if(date&&!Number.isFinite(date.getTime())){deadline.setCustomValidity('Choose a valid deadline.');deadline.reportValidity();return;}const due=date?date.toISOString():null;const {task,sub,addSub}=editing;if(addSub){task.subs.push({id:id(),title,due,done:false});task.done=false;}else if(sub){Object.assign(sub,{title,due});}else if(task){Object.assign(task,{title,due});}else{tasks.push({id:id(),title,created:new Date().toISOString(),due,done:false,subs:[]});}if(filter==='done'&&(!task||!task.done))setFilter('open',false);save();editor.close();editing=null;}
 $('#save-task').addEventListener('click',commitEditor);form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===$('#name')){e.preventDefault();commitEditor();}});$('#name').addEventListener('input',()=>$('#name').setCustomValidity(''));$('#due').addEventListener('input',()=>$('#due').setCustomValidity(''));$('#cancel').onclick=()=>editor.close();$('#new-task').onclick=()=>openEditor();
 const backup=$('#backup'),backupData=$('#backup-data');
 function showBackup(importing){$('#backup-title').textContent=importing?'Import backup':'Export backup';$('#backup-hint').textContent=importing?'Paste your saved JSON below. Restoring replaces all current tasks.':'Copy this JSON and save it in a text file. You can restore it later using Import backup.';$('#backup-error').textContent='';backupData.readOnly=!importing;backupData.value=importing?'':JSON.stringify(tasks,null,2);$('#backup-apply').hidden=!importing;backup.showModal();backupData.focus();if(!importing)backupData.select();}
@@ -129,7 +178,7 @@ function actionButtons(task,sub=null){const a=el('div','task-actions');a.append(
 function renderTask(t){const card=el('article','task'+(t.done?' complete':''));const head=el('div','task-head');const check=checkbox(t.done,'Complete '+t.title,checked=>{t.done=checked;if(checked)t.subs.forEach(s=>s.done=true);save();});const info=el('div','task-title');info.append(el('h3','',t.title),el('div','deadline','Due '+dateLabel(t.due)));head.append(check,info,timer(t.due,t.done),actionButtons(t));card.append(head);const body=el('div','task-body');if(t.subs.length){const done=t.subs.filter(s=>s.done).length;const progress=el('div','progress'),bar=el('div','bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Subtasks completed');bar.setAttribute('aria-valuenow',String(done));bar.setAttribute('aria-valuemax',String(t.subs.length));bar.setAttribute('aria-valuemin','0');const fill=el('span');fill.style.width=(done/t.subs.length*100)+'%';bar.append(fill);progress.append(bar,el('small','',done+'/'+t.subs.length+' subtasks'));body.append(progress);const subs=el('div','subs');t.subs.forEach(s=>{const row=el('div','sub'+(s.done?' done':''));const c=checkbox(s.done,'Complete '+s.title,checked=>{s.done=checked;if(!checked)t.done=false;save();});const name=el('div','sub-name',s.title);if(s.due)name.append(el('span','deadline','Due '+dateLabel(s.due)));row.append(c,name);if(s.due)row.append(timer(s.due,s.done,true));row.append(actionButtons(t,s));subs.append(row);});body.append(subs);}body.append(button('+ Add subtask','add-sub',()=>openEditor(t,null,true)));card.append(body);return card;}
 function setFilter(value,redraw=true){filter=value;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));if(redraw)render();}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-function sample(){const now=Date.now();const due=h=>new Date(now+h*3600000).toISOString();tasks.push({id:id(),title:'Publish landing page',due:due(5),done:false,subs:[{id:id(),title:'Write homepage copy',done:true,due:null},{id:id(),title:'Finish responsive layout',done:false,due:due(2)},{id:id(),title:'Deploy and test',done:false,due:null}]},{id:id(),title:'Plan next week',due:due(48),done:false,subs:[{id:id(),title:'Choose three priorities',done:false,due:null}]},{id:id(),title:'Review project notes',due:due(-3),done:false,subs:[]});setFilter('open',false);save();}
+function sample(){const now=Date.now();const due=h=>new Date(now+h*3600000).toISOString();const created=h=>new Date(now-h*3600000).toISOString();tasks.push({id:id(),title:'Publish landing page',created:created(3),due:due(5),done:false,subs:[{id:id(),title:'Write homepage copy',done:true,due:null},{id:id(),title:'Finish responsive layout',done:false,due:due(2)},{id:id(),title:'Deploy and test',done:false,due:null}]},{id:id(),title:'Plan next week',created:created(1),due:due(48),done:false,subs:[{id:id(),title:'Choose three priorities',done:false,due:null}]},{id:id(),title:'Review project notes',created:created(5),due:due(-3),done:false,subs:[]});setFilter('open',false);save();}
 function render(){list.replaceChildren();const visible=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>Number(a.done)-Number(b.done)||new Date(a.due)-new Date(b.due));if(!visible.length){const box=el('div','empty');box.append(el('h3','',!tasks.length?'Your time starts here':filter==='done'?'Nothing completed yet':'All caught up'),el('p','',!tasks.length?'Create a task with a deadline, then break it into smaller steps.':filter==='done'?'Completed tasks will appear here.':'There are no tasks in this view.'));const actions=el('div','empty-actions');actions.append(button('+ New task','primary',()=>openEditor()));if(!tasks.length)actions.append(button('Load example tasks','secondary',sample));else if(filter!=='all')actions.append(button('View all tasks','secondary',()=>setFilter('all')));box.append(actions);list.append(box);}else visible.forEach(t=>list.append(renderTask(t)));updateClocks();}
 render();setInterval(updateClocks,1000);
 </script>

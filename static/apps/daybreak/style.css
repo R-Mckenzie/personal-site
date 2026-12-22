@@ -1,0 +1,409 @@
+/* Daybreak layout. Palette tokens, type and base controls come from shared.css. */
+body {
+  font-size: 15px;
+}
+
+header {
+  font-size: 14px;
+}
+
+header a,
+header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+header button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 8px;
+}
+
+header button:hover {
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+main {
+  display: block;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 0 24px;
+}
+
+.panel h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.daybar {
+  margin-bottom: 8px;
+}
+
+.day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.day-head h2 {
+  font-size: 20px;
+}
+
+.date-long {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.datebar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.icon-button {
+  width: 44px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.date-field {
+  min-width: 0;
+}
+
+.date-field label,
+.block-fields label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="text"],
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+textarea {
+  display: block;
+  min-height: 96px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0 0 16px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status[data-kind="error"] {
+  color: var(--danger);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel > .hint {
+  margin-bottom: 14px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list:empty {
+  display: none;
+}
+
+.entry {
+  min-width: 0;
+}
+
+.priority {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority .check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.priority-done {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.priority-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.priority.done .priority-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+button.remove {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 6px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+button.remove:hover {
+  box-shadow: none;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.add-row .hint {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.block {
+  padding: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px 0 4px;
+}
+
+.block-name {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.block-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 168px) minmax(0, 168px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.block-fields label {
+  min-width: 0;
+}
+
+.block-fields input {
+  margin: 0;
+}
+
+.field-error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.evening .hint {
+  margin-bottom: 6px;
+}
+
+.evening label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+dialog {
+  width: min(480px, calc(100% - 32px));
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: #020514aa;
+}
+
+.dialog-body {
+  padding: 20px;
+}
+
+.dialog-body h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.dialog-body p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.dialog-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.dialog-error:empty {
+  display: none;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dialog-note {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+}
+
+@media (max-width: 720px) {
+  .block-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .block-label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .block-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block-label {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .datebar {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  #today-btn {
+    grid-column: 1 / -1;
+  }
+
+  .day-head h2 {
+    font-size: 18px;
+  }
+
+  .status {
+    margin-bottom: 12px;
+  }
+
+  .block {
+    padding: 10px;
+  }
+
+  .dialog-body {
+    padding: 16px;
+  }
+}

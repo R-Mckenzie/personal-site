@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Daybreak — Daily plan and reflection</title>
+    <meta
+      name="description"
+      content="Plan three priorities, sketch optional time blocks and reflect each evening. Daybreak keeps your daily plans in this browser."
+    />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="../">← Apps</a>
+        <button type="button" id="open-backup">Data &amp; backups</button>
+      </header>
+
+      <h1 class="masthead">
+        <svg
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 25h24" />
+          <path d="M9 25a7 7 0 0 1 14 0" />
+          <path d="M16 8v4" />
+          <path d="M8 13l2.5 2.5" />
+          <path d="M24 13l-2.5 2.5" />
+          <path d="M4 21h2" />
+          <path d="M26 21h2" />
+        </svg>
+        Daybreak
+      </h1>
+
+      <main>
+        <section class="panel daybar" aria-labelledby="date-title">
+          <div class="day-head">
+            <h2 id="date-title">Today</h2>
+            <p id="date-long" class="date-long"></p>
+          </div>
+          <div class="datebar">
+            <button
+              type="button"
+              id="prev-day"
+              class="icon-button"
+              aria-label="Previous day"
+              title="Previous day"
+            >
+              ←
+            </button>
+            <div class="date-field">
+              <label for="date-input">Date</label>
+              <input id="date-input" type="date" required />
+            </div>
+            <button
+              type="button"
+              id="next-day"
+              class="icon-button"
+              aria-label="Next day"
+              title="Next day"
+            >
+              →
+            </button>
+            <button type="button" id="today-btn">Today</button>
+          </div>
+        </section>
+
+        <p id="save-status" class="status" role="status" aria-live="polite"></p>
+
+        <section class="panel" aria-labelledby="priorities-title">
+          <div class="section-head">
+            <h2 id="priorities-title">Three priorities</h2>
+            <span id="priority-count" class="meta">0 of 3 added</span>
+          </div>
+          <p class="hint">Pick up to three things that would make today worthwhile.</p>
+          <ul id="priority-list" class="list"></ul>
+          <div class="add-row">
+            <button
+              type="button"
+              id="add-priority"
+              aria-describedby="priority-hint"
+            >
+              + Add priority
+            </button>
+            <p id="priority-hint" class="hint"></p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="blocks-title">
+          <div class="section-head">
+            <h2 id="blocks-title">Time blocks</h2>
+            <span id="block-count" class="meta">No blocks</span>
+          </div>
+          <p class="hint">Optional. Sketch the fixed parts of the day and leave the rest open.</p>
+          <ul id="block-list" class="list"></ul>
+          <div class="add-row">
+            <button type="button" id="add-block" aria-describedby="block-hint">
+              + Add time block
+            </button>
+            <p id="block-hint" class="hint"></p>
+          </div>
+        </section>
+
+        <section class="panel evening" aria-labelledby="evening-title">
+          <h2 id="evening-title">Evening</h2>
+          <p class="hint">A quiet look back before the day closes.</p>
+          <label for="went-well">What went well?</label>
+          <textarea
+            id="went-well"
+            rows="3"
+            maxlength="2000"
+            placeholder="Small wins, steady progress, a kind word…"
+          ></textarea>
+          <label for="change-tomorrow">What would I change tomorrow?</label>
+          <textarea
+            id="change-tomorrow"
+            rows="3"
+            maxlength="2000"
+            placeholder="One adjustment worth trying…"
+          ></textarea>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Plans and reflections stay in this browser only. Clearing site data removes
+          them; export a backup to keep a copy.
+        </p>
+      </footer>
+    </div>
+
+    <dialog id="backup-dialog" aria-labelledby="backup-title">
+      <div class="dialog-body">
+        <h2 id="backup-title">Data &amp; backups</h2>
+        <p>
+          Daybreak stores your days in this browser only. Export a JSON backup before
+          clearing site data or moving to another device.
+        </p>
+        <p class="hint">Backup files are not encrypted. Keep them somewhere private.</p>
+        <p id="backup-error" class="dialog-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button type="button" id="export-data" class="primary">Export JSON</button>
+          <button type="button" id="import-data">Import JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+          <button type="button" id="close-backup">Close</button>
+        </div>
+        <p id="backup-note" class="hint dialog-note" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
